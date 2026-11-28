@@ -10,13 +10,13 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <!-- A claim link must not flash the Pay screen while the app loads. -->
     <script>if (/\/c\/?$/.test(location.pathname)) document.documentElement.classList.add('claim');</script>
-    <style>.claim #app > .stack { display: none } html:not(.claim) #app > .claim-wait { display: none }</style>
+    <style>.claim #app > .static-pay { display: none } html:not(.claim) #app > .claim-wait { display: none }</style>
   </head>
   <body>
     <div id="app">
       <div class="top"><span class="brand">Tok</span><span class="row-gap"><a class="src" href="https://drexthealpha.github.io/tok/demo.mp4">Video</a><a class="src" href="https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet">Program</a><a class="src" href="https://github.com/drexthealpha/tok">Source</a><span class="net">devnet, test money</span></span></div>
       <div class="state claim-wait"><div class="spinner"></div></div>
-      <div class="stack">
+      <div class="stack static-pay">
         <input class="amount" inputmode="decimal" placeholder="0" aria-label="Amount in USDC" disabled />
         <div class="unit">USDC</div>
         <label class="toggle"><span>Pass phrase</span><input type="checkbox" disabled /></label>
