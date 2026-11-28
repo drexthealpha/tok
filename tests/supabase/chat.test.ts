@@ -48,24 +48,35 @@ describe.skipIf(!on)('chat on Supabase (part 8)', () => {
   });
 
   it('a message sent by A appears for B in real time', async () => {
+    // Realtime can need a few seconds after SUBSCRIBED before it delivers rows
+    // (it checks row level security per subscriber), so A sends a numbered
+    // message every 3 s until B receives one, for 30 s at most.
+    let sender: ReturnType<typeof setInterval> | undefined;
     const got = new Promise<string>((resolve, reject) => {
-      const t = setTimeout(() => reject(new Error('no realtime message in 25 s')), 25_000);
+      const t = setTimeout(() => reject(new Error('no realtime message in 30 s')), 30_000);
       b.channel('t-' + chatId)
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `chat_id=eq.${chatId}` }, (p) => {
           clearTimeout(t);
           resolve((p.new as { body: string }).body);
         })
-        .subscribe(async (status) => {
-          if (status === 'SUBSCRIBED') {
-            // Give the subscription a moment, then send.
-            await new Promise((r) => setTimeout(r, 2000));
-            const { error } = await a.from('messages').insert({ chat_id: chatId, sender: A, kind: 'text', body: 'hello B' });
+        .subscribe((status) => {
+          if (status !== 'SUBSCRIBED' || sender) return;
+          let n = 0;
+          const send = async () => {
+            n += 1;
+            const { error } = await a.from('messages').insert({ chat_id: chatId, sender: A, kind: 'text', body: `hello B ${n}` });
             if (error) reject(error);
-          }
+          };
+          void send();
+          sender = setInterval(() => void send(), 3000);
         });
     });
-    expect(await got).toBe('hello B');
-  }, 40_000);
+    try {
+      expect(await got).toMatch(/^hello B \d+$/);
+    } finally {
+      clearInterval(sender);
+    }
+  }, 45_000);
 
   it('a user who is not in the chat cannot read or write it', async () => {
     const r = await outsider.from('messages').select('*').eq('chat_id', chatId);
