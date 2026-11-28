@@ -19,7 +19,7 @@ Solana devnet. Test money only: devnet USDC has no value.
 1. Phone A: open the live page, tap **Wallet**, then **Make my wallet**, and confirm with your face or fingerprint.
 2. Phone A: copy the wallet address, open https://faucet.circle.com, pick **Solana Devnet**, paste the address, and get 20 devnet USDC.
 3. Phone A: tap **Pay**, type an amount, tap **Pay**, confirm, and send the link to phone B in WhatsApp or SMS.
-4. Phone B: tap the link. If the chat app's own browser cannot make a passkey, tap **Open in your browser** (or receive by email, below). Tap **Receive**, confirm, and wait for **Received** with the transaction signature.
+4. Phone B: tap the link. If the chat app's own browser cannot make a passkey, tap **Open in your browser** (or receive by email, below). That button was checked with the WhatsApp and Telegram user agents in an emulated phone browser, not yet inside the real apps. Tap **Receive**, confirm, and wait for **Received** with the transaction signature.
 
 No install, no seed phrase, no SOL. The makers pay every network fee and rent deposit.
 
