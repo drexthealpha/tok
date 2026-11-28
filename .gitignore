@@ -24,5 +24,6 @@ supabase/.temp/
 FOUNDER-STEPS.txt
 video-tmp/
 *.mp4
+!web/public/demo.mp4
 *.webm
 SUBMIT.md
