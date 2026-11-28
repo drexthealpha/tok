@@ -57,7 +57,7 @@ export function App() {
   );
   return (
     <>
-      {counter.visible && <div class="counter" aria-live="polite">{count} actions</div>}
+      {counter.visible && <div class="counter" aria-live="polite">{count} {count === 1 ? 'action' : 'actions'}</div>}
       <div class="top">
         <span class="brand">Tok</span>
         <span class="row-gap">

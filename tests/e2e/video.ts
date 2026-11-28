@@ -39,7 +39,9 @@ const videoStart = new Map<Page, number>();
 async function phone(browser: Browser, label: string, sub: string) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 720 },
-    recordVideo: { dir: join(dir, sub), size: { width: 390, height: 720 } },
+    deviceScaleFactor: 2,
+    // Recorded at the phone's 2x pixels, so text stays sharp in the 1080p cut.
+    recordVideo: { dir: join(dir, sub), size: { width: 780, height: 1440 } },
     userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile Safari/537.36',
   });
   const page = await ctx.newPage();

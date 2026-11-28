@@ -7,6 +7,11 @@ import { EXPLORER_ADDR } from '../config';
 import { LOSS } from './claim';
 import { PollarWallet } from './pollar-wallet';
 
+/** "3 runs, median 2578 ms, slowest 2749 ms" (one run: just its time). */
+export function runLine(r: { runs: number; median: number; slowest: number }): string {
+  return r.runs === 1 ? `1 run, ${Math.round(r.median)} ms` : `${r.runs} runs, median ${Math.round(r.median)} ms, slowest ${Math.round(r.slowest)} ms`;
+}
+
 export function WalletScreen() {
   const me = useMe();
   const [to, setTo] = useState('');
@@ -112,9 +117,9 @@ export function WalletScreen() {
 
       {(pay.runs > 0 || clm.runs > 0) && (
         <div class="card small">
-          Pay to confirmed: {pay.runs} runs, median {Math.round(pay.median)} ms, slowest {Math.round(pay.slowest)} ms
-          <br />
-          Link to confirmed claim: {clm.runs} runs, median {Math.round(clm.median)} ms, slowest {Math.round(clm.slowest)} ms
+          {/* Only the kinds this phone has timed: no "0 runs, NaN ms". */}
+          {pay.runs > 0 && <div>Pay to confirmed: {runLine(pay)}</div>}
+          {clm.runs > 0 && <div>Link to confirmed claim: {runLine(clm)}</div>}
         </div>
       )}
       <PollarWallet />
