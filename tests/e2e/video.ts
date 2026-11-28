@@ -6,11 +6,10 @@
  * Outside CI: needs the makers' keys on this PC.
  * Run: npx tsx tests/e2e/video.ts <spoken wav for the voice message> <out.mp4>
  */
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
-import ffmpeg from 'ffmpeg-static';
+import { cut } from './cut';
 import { fund, SITE } from './lib';
 
 const [, , wav, out = 'tok-demo.mp4'] = process.argv;
@@ -29,6 +28,8 @@ const CAPTION = `
     }
     el.textContent = t;
     el.style.display = t ? 'block' : 'none';
+    // Leave the action counter (top right) in view.
+    el.style.right = document.querySelector('.counter') ? '118px' : '8px';
     // Push the page down under the caption so it never covers the screen.
     document.body.style.paddingTop = t ? el.offsetHeight + 8 + 'px' : '';
   };`;
@@ -244,34 +245,8 @@ try {
   console.log('marks ' + marks.map((m) => m.toFixed(1)).join(' ') + ' skips ' + skips.map((k) => k.toFixed(1)).join(' '));
   await a.context().close();
   await b.context().close();
-  const va = join(dir, 'a', readdirSync(join(dir, 'a'))[0]!);
-  const vb = join(dir, 'b', readdirSync(join(dir, 'b'))[0]!);
-  // Each section of the design's script gets its slot. Real devnet waits make
-  // some sections longer than their slot: those play faster, and the video
-  // says so on screen ("2.4x speed"). Nothing is cut out.
-  const slots = [12, 40, 30, 45, 33, 10];
-  const parts: string[] = [];
-  const labels: string[] = [];
-  for (let i = 0; i < slots.length; i++) {
-    const len = marks[i + 1]! - marks[i]!;
-    const f = Math.max(1, len / slots[i]!);
-    const label = f > 1.05 ? `${f.toFixed(1)}x speed` : 'real time';
-    labels.push(`${slots[i]} s slot: ${label}`);
-    for (const [k, inp] of ['0', '1'].entries()) {
-      const s = skips[k]! + marks[i]!;
-      parts.push(`[${inp}:v]trim=start=${s.toFixed(2)}:end=${(s + len).toFixed(2)},setpts=(PTS-STARTPTS)/${f.toFixed(4)}[${k ? 'b' : 'a'}${i}]`);
-    }
-    parts.push(
-      `[a${i}][b${i}]hstack=inputs=2,pad=1280:720:(ow-iw)/2:0:color=0x0b0d10,drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':text='${label}':x=w-tw-24:y=24:fontsize=24:fontcolor=0x9aa4b2[s${i}]`,
-    );
-  }
-  const concat = slots.map((_, i) => `[s${i}]`).join('') + `concat=n=${slots.length}:v=1:a=0[v]`;
-  execFileSync(ffmpeg as unknown as string, [
-    '-y', '-i', va, '-i', vb,
-    '-filter_complex', [...parts, concat].join(';'),
-    '-map', '[v]', '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '23', out,
-  ], { stdio: 'inherit' });
-  console.log(labels.join('\n'));
+  // The design script's slots add up to 170 s (5% over at most: 178.5 s), under 3 minutes.
+  console.log(cut(dir, marks, skips, [12, 40, 30, 45, 33, 10], out).join('\n'));
   console.log(`wrote ${out}`);
 } catch (e) {
   for (const [i, p] of pages.entries()) {
