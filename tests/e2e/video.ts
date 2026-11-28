@@ -157,10 +157,14 @@ try {
     await mode(b, 'Aa');
     const mic = b.locator('.composer button[aria-label="Voice message"]');
     await cap(b, 'Voice message: ElevenLabs writes its text');
+    // First tap shows the one-time note, the second starts recording. Wait
+    // until it is recording (■) before the 4 s clip, and until it stops.
     await mic.click();
     await mic.click();
+    await mic.filter({ hasText: '■' }).waitFor({ timeout: 60_000 });
     await pause(b, 4000);
     await mic.click();
+    await mic.filter({ hasText: '🎤' }).waitFor({ timeout: 30_000 });
     await a.locator('.bubble .small', { hasText: /lunch|dollars|\$5/i }).first().waitFor({ timeout: 90_000 }).catch(() => undefined);
   step('voice');
   }
