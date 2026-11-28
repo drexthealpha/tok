@@ -205,7 +205,7 @@ Sources: [docs/CHECKS.md](docs/CHECKS.md) for every day-1 fact, and the links in
 | ElevenLabs | Speech to text under each voice message (recording itself needs no ElevenLabs) | Passed: spoken clip to text in 2.3 s through the live server |
 | Firecrawl | Title and image for ordinary links in the chat; never sees a pay link or anything after `#` | Passed: preview of solana.com; a pay link refused |
 | Solana Mobile | The Android app for Seeker signs with Mobile Wallet Adapter | APK built in CI; phone check not run yet, so this track is not entered yet |
-| Pollar | Email sign-in wallet for receivers whose browser cannot make a passkey; sends with fees paid by Pollar (test mode, devnet) | Passed: email sign-in, a link received into the Pollar wallet, and a send with the fee paid by Pollar |
+| Pollar | Email sign-in wallet for receivers whose browser cannot make a passkey; sends with fees paid by Pollar (test mode, devnet) | Passed: email sign-in, a link received into the Pollar wallet, and a send with the fee paid by Pollar. Again on camera, 28 Nov: [Pollar demo video](https://drexthealpha.github.io/tok/pollar.mp4) (1:26, under the track's 2 minutes; the typed email is hidden), received [`3h3gweHg…`](https://explorer.solana.com/tx/3h3gweHgdJefpyx62aTV47YASpt5oCM7KSG62VPdk2R9p5LzUoRhQuq4JWdvDZp7qFgLGwCeHUMtqSJ4u8ByDqTA?cluster=devnet), sent with Pollar paying the fee [`5T8MHHUJ…`](https://explorer.solana.com/tx/5T8MHHUJ8djYQ8JSYakiVivipCh7rHfY83mdYjCDThu4M3hV8uXtdtrb3wEpL6TjKxwnTm4UddKQLKi8t4pNWoK7?cluster=devnet) |
 
 ### How Pollar is integrated
 

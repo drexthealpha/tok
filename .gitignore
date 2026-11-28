@@ -26,5 +26,6 @@ video-tmp/
 video-tmp-pollar/
 *.mp4
 !web/public/demo.mp4
+!web/public/pollar.mp4
 *.webm
 SUBMIT.md

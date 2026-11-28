@@ -56,7 +56,8 @@ async function phone(browser: Browser, sub: string, passkey: boolean) {
 const cap = (p: Page, t: string) => p.evaluate((x) => (window as unknown as { __cap: (t: string) => void }).__cap(x), t).catch(() => undefined);
 const see = (p: Page, text: string | RegExp, ms = 120_000) => p.getByText(text).first().waitFor({ timeout: ms });
 
-const browser = await chromium.launch({ headless: false });
+// A visible window, in the installed Chrome (Playwright's own headed Chromium does not start on every PC).
+const browser = await chromium.launch({ headless: false, channel: process.env.TOK_CHANNEL ?? 'chrome' });
 try {
   const a = await phone(browser, 'a', true);
   const b = await phone(browser, 'b', false);
@@ -115,7 +116,7 @@ try {
   await a.context().close();
   await b.context().close();
   // Slots add up to 110 s, under the track's 2 minutes (5% over at most: 115.5 s).
-  console.log(cut(dir, marks, skips, [8, 20, 40, 32, 10], out).join('\n'));
+  console.log(cut(dir, { marks, skips }, [8, 20, 40, 32, 10], out).join('\n'));
   console.log(`wrote ${out}`);
 } finally {
   await browser.close();

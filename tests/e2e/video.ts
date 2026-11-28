@@ -246,7 +246,7 @@ try {
   await a.context().close();
   await b.context().close();
   // The design script's slots add up to 170 s (5% over at most: 178.5 s), under 3 minutes.
-  console.log(cut(dir, marks, skips, [12, 40, 30, 45, 33, 10], out).join('\n'));
+  console.log(cut(dir, { marks, skips }, [12, 40, 30, 45, 33, 10], out).join('\n'));
   console.log(`wrote ${out}`);
 } catch (e) {
   for (const [i, p] of pages.entries()) {
