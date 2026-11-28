@@ -23,6 +23,7 @@ tests/fixtures/*.so
 supabase/.temp/
 FOUNDER-STEPS.txt
 video-tmp/
+video-tmp-pollar/
 *.mp4
 !web/public/demo.mp4
 *.webm
