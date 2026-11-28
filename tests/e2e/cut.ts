@@ -62,7 +62,8 @@ export function cut(dir: string, plan: CutPlan, slots: number[], out: string): s
           `drawtext=${font}:text='${m.text}':x=${m.x + 12}:y=${m.y + m.h / 2 - 9}:fontsize=18:fontcolor=0x9aa4b2:enable='between(t,${m.from},${m.to})'`,
       )
       .join(',');
-    parts.push(`[${k}:v]${chain || 'null'},split=${slots.length}${slots.map((_, i) => `[r${k}_${i}]`).join('')}`);
+    // The page is the top-left 390x720 CSS pixels of each recording.
+    parts.push(`[${k}:v]crop=w='min(iw,390)':h='min(ih,720)':x=0:y=0,${chain || 'null'},split=${slots.length}${slots.map((_, i) => `[r${k}_${i}]`).join('')}`);
   }
   for (let i = 0; i < slots.length; i++) {
     const len = marks[i + 1]! - marks[i]!;

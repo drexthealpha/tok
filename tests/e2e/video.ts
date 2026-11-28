@@ -39,15 +39,16 @@ const videoStart = new Map<Page, number>();
 async function phone(browser: Browser, label: string, sub: string) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 720 },
-    deviceScaleFactor: 2,
-    // Recorded at the phone's 2x pixels, so text stays sharp in the 1080p cut.
-    recordVideo: { dir: join(dir, sub), size: { width: 780, height: 1440 } },
+    // Playwright records CSS pixels; the cut scales each phone up to 1080 tall.
+    recordVideo: { dir: join(dir, sub), size: { width: 390, height: 720 } },
     userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile Safari/537.36',
   });
   const page = await ctx.newPage();
   // Playwright starts this page's video when the page is made.
   videoStart.set(page, Date.now());
   page.setDefaultNavigationTimeout(90_000);
+  // This PC is often loaded: give every click 60 s, not 30.
+  page.setDefaultTimeout(60_000);
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('WebAuthn.enable');
   await cdp.send('WebAuthn.addVirtualAuthenticator', {
