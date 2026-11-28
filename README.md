@@ -9,7 +9,7 @@ Solana devnet. Test money only: devnet USDC has no value.
 | | |
 |---|---|
 | Live page | https://drexthealpha.github.io/tok/ |
-| Demo video | [Watch (2:01)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
+| Demo video | [Watch (2:45)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
 | Optional Android app | [Release v1.0.3](https://github.com/drexthealpha/tok/releases/tag/v1.0.3): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
@@ -44,7 +44,7 @@ Each link below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on
 1. Phone A: open the live page, tap **Wallet**, then **Make my wallet**, and confirm with your face or fingerprint.
 2. Phone A: copy the wallet address, open https://faucet.circle.com, pick **Solana Devnet**, paste the address, and get 20 devnet USDC.
 3. Phone A: tap **Pay**, type an amount, tap **Pay**, confirm, and send the link to phone B in WhatsApp or SMS.
-4. Phone B: tap the link. If the chat app's own browser cannot make a passkey, tap **Open in your browser** (or receive by email, below). That button was checked with the WhatsApp and Telegram user agents in an emulated phone browser, not yet inside the real apps. Tap **Receive**, confirm, and wait for **Received** with the transaction signature.
+4. Phone B: tap the link. If the chat app's own browser cannot make a passkey, tap **Open in your browser** (or receive by email, below). On a real Android phone, a link tapped in WhatsApp opened in Chrome, where the passkey worked (in the demo video); the "Open in your browser" button was checked with the WhatsApp and Telegram user agents in an emulated phone browser. Tap **Receive**, confirm, and wait for **Received** with the transaction signature.
 
 No install, no seed phrase, no SOL. The makers pay every network fee and rent deposit.
 
@@ -54,7 +54,7 @@ No install, no seed phrase, no SOL. The makers pay every network fee and rent de
 |---|---|
 | Open source | Public repo, [MIT licence](LICENSE) |
 | Solana program address, devnet | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet), source in [programs/tok-claim/src/lib.rs](programs/tok-claim/src/lib.rs) |
-| Demo video under 3 minutes, the product in action | [2:01](https://drexthealpha.github.io/tok/demo.mp4), the live devnet build, no slides ([how it was made](tests/e2e/video.ts)) |
+| Demo video under 3 minutes, the product in action | [2:45](https://drexthealpha.github.io/tok/demo.mp4), the live devnet build, no slides ([how it was made](tests/e2e/video.ts)) |
 | Built before vs. during | [section below](#built-before-vs-during) |
 | Project is ours, and we can demo and explain it | [How it works](#how-it-works), every part with its test in [Parts and their tests](#parts-and-their-tests) |
 
@@ -77,13 +77,14 @@ Frames from the demo video, devnet, 28 Nov 2026.
 
 ## Demo quality
 
-[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:01, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey (a real phone asks for a face or fingerprint at the same steps; the video shows no real phone or chat app), with an action counter on screen. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (6.5 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 42 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
+[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:45, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey, with an action counter on screen. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (6.5 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 42 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
 
 | Section | Shows | Speed |
 |---|---|---|
 | 1 | The one line | real time |
 | 2 | Phone A pays 0.05 USDC into a link | real time |
 | 3 | Phone B opens the link, receives into a new wallet | real time |
+| 3b | A real Android phone: the link arrives in WhatsApp, opens in Chrome, Receive, the phone creates a passkey, Received ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet)). Android hides the screen while it checks the fingerprint or screen lock; that 32 s plays at 8.1x. The chat and the account name are covered | real time, one part 8.1x |
 | 4 | Chat: message with a preview (Firecrawl), request, split, voice with its text (ElevenLabs), a Solana Action as buttons | real time |
 | 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.6x |
 | 6 | Open source, program address | real time |
@@ -173,7 +174,7 @@ Checks outside CI, with their results:
 | Argon2id time per try (64 MiB, 3 passes) | Emulated low-end Android (Chromium, CPU 4x and 6x slower), 28 Nov 2026 | 1.7 s and 1.9 s. On a real slowest phone: not run yet (the Wallet screen has "Measure one pass phrase try") |
 | Mobile Wallet Adapter pay and claim on a phone | Android phone with a Solana wallet app | Not run yet: needs a real phone with a wallet app |
 | Core Web Vitals on the live page | Chromium, phone size, CPU 4x slower, slow 4G, 28 Nov 2026 | p75 of 5 runs: LCP 1.37 s, INP 72 ms, CLS 0 (one run of the 5 had INP 320 ms) (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
-| Chat apps' own browsers and passkeys | Emulated user agents of WhatsApp and Telegram on Android and iPhone, 28 Nov 2026 | All four show "Open in your browser" and the email option; Chrome on Android shows the passkey button ([screenshots](docs/images/phone-checks)). Inside the real apps: not run yet. From the docs read on day 1: Telegram on Android and Instagram use their own WebView, where passkeys fail; Android Custom Tabs work |
+| Chat apps' own browsers and passkeys | Emulated user agents of WhatsApp and Telegram on Android and iPhone, 28 Nov 2026 | All four show "Open in your browser" and the email option; Chrome on Android shows the passkey button ([screenshots](docs/images/phone-checks)). Inside the real apps: on a real Android phone, 28 Nov 2026, a link tapped in WhatsApp opened in Chrome, the phone created a passkey and the claim went through ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet); in the demo video). Telegram and iPhone: not run yet. From the docs read on day 1: Telegram on Android and Instagram use their own WebView, where passkeys fail; Android Custom Tabs work |
 
 ## Against the best (measured)
 
