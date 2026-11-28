@@ -117,7 +117,31 @@ function Conversation({ chatId, me, onBack }: { chatId: string; me: string; onBa
     };
   }, [chatId]);
 
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [list.length]);
+  // Keep the newest message in view above the composer: on a new message, and
+  // when a message grows (its text, preview or Action buttons arrive later),
+  // unless the person has scrolled up to read.
+  const atEnd = useRef(true);
+  useEffect(() => {
+    const onScroll = () => {
+      const r = end.current?.getBoundingClientRect();
+      atEnd.current = !r || r.top < window.innerHeight + 120;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => {
+    atEnd.current = true;
+    end.current?.scrollIntoView({ block: 'end' });
+  }, [list.length]);
+  useEffect(() => {
+    const box = end.current?.parentElement;
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      if (atEnd.current) end.current?.scrollIntoView({ block: 'end' });
+    });
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
 
   const others = who.filter((w) => w !== me);
   const paidRequests = new Set(list.filter((m) => m.kind === 'pay' && m.request_id).map((m) => m.request_id!));
@@ -194,7 +218,7 @@ function Conversation({ chatId, me, onBack }: { chatId: string; me: string; onBa
         {list.map((m) => (
           <Bubble key={m.id} m={m} me={me} paid={paidRequests.has(m.id)} onPay={(to, amount) => payTo(to, amount, m.id)} />
         ))}
-        <div ref={end} />
+        <div ref={end} class="bubbles-end" />
       </div>
       {busy && <div class="small">{busy}</div>}
       {err && <div class="small bad" role="alert">{err}</div>}

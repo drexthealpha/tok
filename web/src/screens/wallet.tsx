@@ -22,6 +22,8 @@ export function WalletScreen() {
       .finally(() => refreshSent().then(setSent).catch(() => undefined));
   }, []);
 
+  // A passkey is saved but its wallet is still being read from the chain.
+  if (me.passkey && !me.wallet) return <div class="state"><div class="spinner" /></div>;
   if (!me.passkey || !me.wallet?.exists) {
     return (
       <div class="stack">
