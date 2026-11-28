@@ -11,8 +11,33 @@ Solana devnet. Test money only: devnet USDC has no value.
 | Live page | https://drexthealpha.github.io/tok/ |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
-| Android app for Seeker | [Release v1.0.0](https://github.com/drexthealpha/tok/releases/tag/v1.0.0): `tok-android.apk`, signed with Sigstore |
+| Android app for Seeker | [Release v1.0.1](https://github.com/drexthealpha/tok/releases/tag/v1.0.1): `tok-android.apk`, signed with Sigstore |
 | Demo video | [Watch (2:08)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
+
+## Try it on one phone (30 seconds)
+
+Each link below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on the live page. Open one on a phone, tap **Receive**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec, a link nobody received can only be returned to its sender.
+
+1. https://drexthealpha.github.io/tok/c#kHEb7MpMHtHxhrJiJrV1v6pFL1rhT6PbTkNgmYjUUwsyd
+2. https://drexthealpha.github.io/tok/c#kCvTLh1tVWtHddtauCHcdbEoLfeARNPvzsuCsoG3CXgqD
+3. https://drexthealpha.github.io/tok/c#k3H8dDYJ6UeQ2JV2hdMTT4L4C4pKs8oe2cg9XTCj19Bd3
+4. https://drexthealpha.github.io/tok/c#kCf2CAxkhp2DQsuawX6tEccKzw8QYrRYCYWiyBDhUuXZi
+5. https://drexthealpha.github.io/tok/c#kB9JnvpmS6zxW65ZCfKpDZGoqy4uKUkJB8uVDvJfadZS9
+6. https://drexthealpha.github.io/tok/c#kDVJQqBkokv3iKE3od9L3BenjMkP4cENoJdUWdS1KxvYK
+7. https://drexthealpha.github.io/tok/c#kEvDn418wFzuXABZxxjYKwNYHFS87D1UyJHY64CXqF3vh
+8. https://drexthealpha.github.io/tok/c#k4xsr7Ldt33reuvrUW6WTpDcDNf7sNDhx1Tnq9b5bLD4A
+9. https://drexthealpha.github.io/tok/c#kCtjTshUwhuJGkbEPVme7qJYLDxEYwZTDSmvG3wASMGGP
+10. https://drexthealpha.github.io/tok/c#k6932Cc27auqzGXYoV5pLfkDi8FbdyKdJESEjMMkhXeBg
+11. https://drexthealpha.github.io/tok/c#k4BZs2iRoPaVd58DERrR52nDtifX7QhX6ESZ1211niTZz
+12. https://drexthealpha.github.io/tok/c#kCRsCivyc2X5DN66hL84BPjsJtGGfAsefk7qrvhefmS7o
+13. https://drexthealpha.github.io/tok/c#k3H2JeTqBysvVh2CdqVRzjHCL7e9VVAvzCsm2FJKoGE5z
+14. https://drexthealpha.github.io/tok/c#kALGMUm8PKJ7NXv8w6JgkPtBEF8L5xsMugsmLfM2qdV9j
+15. https://drexthealpha.github.io/tok/c#kArb1XeH9LQvqAm6oaW5LghKc2qDCYU9HaUT4vCeTTzve
+16. https://drexthealpha.github.io/tok/c#k8WeCgSJBP6L2UdBdbCYzR4k5qKo1D1BgdP4PunufV4xV
+17. https://drexthealpha.github.io/tok/c#kHttSQXxSKYcjwGs2mt3wCWW5k1BPSRphrEyuiytAguzz
+18. https://drexthealpha.github.io/tok/c#k9YAa1Rrg5LXYws22T4QbkWSj4jPx4xZnhmMCJPedCwED
+19. https://drexthealpha.github.io/tok/c#k7zwAbrhyc1KmAV5aZgV6RkrgitdB37XiKMMJ4xXh31R9
+20. https://drexthealpha.github.io/tok/c#k7dmv4jiQrhTW2h4g2qg4jTHMjsydV7cVJnZWby1q5RvB
 
 ## Try it (two phones, about 2 minutes)
 
@@ -72,7 +97,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 | Claim program, devnet, upgrade key removed | [`2pZCUF…qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet); removal [`oeRHvxtC…`](https://explorer.solana.com/tx/oeRHvxtCogxRzVctWjgeTze5oRBLDyEo3LvXpFWuo7rBYFwa3DCThFB8KMTZvEw5LRvLAwTTgvRfswvxYfrLbhZ?cluster=devnet) |
 | Live page | https://drexthealpha.github.io/tok/ ([Pages workflow](.github/workflows/pages.yml)) |
 | Server and Kora fee relayer | https://tok-server.onrender.com/health ([Dockerfile](Dockerfile), [Kora config](deploy/kora.toml)); up or down badge above, uptime check every 10 minutes from Supabase's scheduler ([SQL](supabase/hosted/uptime.sql)) |
-| Android app | [Release v1.0.0](https://github.com/drexthealpha/tok/releases/tag/v1.0.0), signed with Sigstore |
+| Android app | [Release v1.0.1](https://github.com/drexthealpha/tok/releases/tag/v1.0.1), signed with Sigstore |
 | Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.88 s, INP 64 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
 
 ## Repo quality
