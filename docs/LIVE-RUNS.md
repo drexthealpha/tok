@@ -25,3 +25,18 @@ Other live checks the same day:
 - Voice text alone (`tests/live/voice.ts`): a spoken clip came back as "Thanks for lunch. I am sending you $5 now" in 2.3 s.
 - Fee payer through Kora (`tests/devnet/kora.test.ts`, also in CI): a user with 0 SOL got a passkey wallet; the makers paid the fee and all rent.
 - Pay, claim, send back, pass phrase, cancel, move to a wallet, Solana Pay with refund (`tests/e2e/live.ts`).
+
+## 10 timed runs, 28 Nov 2026 evening (0.01 USDC each)
+
+Pay tap to confirmed deposit: median 2578 ms, slowest 2749 ms. Link opened to confirmed claim: median 4156 ms, slowest 4510 ms. Cost to the makers per link: 3,377,880 lamports in all 10 ([scripts/link-cost.mjs](../scripts/link-cost.mjs)). Each receiver handed the USDC back to the makers' test wallet after the timed claim.
+
+- run 1: pay 2666 ms 4AqG5H7RogKkLSFdsP93Bv2WVYcTSfKtUhooNinpRUEz1zJ3bweJMMLA7oNEGi6icivXkV8AnXkyg6WZY6BfzXaK, claim 4510 ms JqcCAjpM281Wtt31LqtXnsdYqx39GDzDgWmBmKYPPX2AgX6YPT9kQPUB2NUtnH6UkfnZVr3is7zy9Xg38dePhLM
+- run 2: pay 2749 ms 24FHvUfxb1i5q19oZJgzsi1hLD4LAQr8TbpHaCHvy2Pe7Wp92WsXjJBC2NbF8N7jr5c15X58X8nUo96QyhJRbBmq, claim 4070 ms 63wFGaUfo88QsZGjWeh9VQUaZEe1KYfwag83m6Y9tiWUGtnVHLFk1nqhCTVKAaxBa8s7u3bKT7NKL7KkLPq6wcQb
+- run 3: pay 2523 ms 7gN8tq3SuQpWDCgQsrYGMGCdhgDH3xKsSVuMo68Mr72ajQS8RvCsv7jcmtbosLjM9uxGJDf7JDbJRsQohiP55Hz, claim 4013 ms otiTPH9bzUaVrCbaPXrf7fTLyYCpk5c8EtUp4cExN2iDfvvbP5Ux4TirTypMEDN35CCAfUno3unF3RWTyS3sfcj
+- run 4: pay 2478 ms 349afn6ox8Y7NRMUCVNwj1YFf3jnjY1K16yLFmEcdhWfyXsouYNZEQaUzVyoPqd1osn67Q3wPtVqeWboYKvEgoM6, claim 4497 ms 4TuUucWZoxBBcXRa2uicHepMZhX2cMPB1AvsjkdsNAtrmKc5ZxYTyS5EeVH2878tPmqWuoEXR4eVjqfYr26o4W4B
+- run 5: pay 2571 ms 4vvqz8LPXTA2ni4TJShTqLjoM3yiSr9jck9nJQJw28Skbd8PgiApkXPbozmBqbNMbPVs2i2WTqtLaZLuwXG9KEcR, claim 4071 ms 4TF4ShdQLmzrsce84pdRKCkaBBaU5RJZnr1LbG6D3ugJtrkGG879cqZCzp32YBSD4gsaTsd68H22Zdn73eyEQDb4
+- run 6: pay 2578 ms 3x1uBJJaEbZtTnThsq66Ahp5cBBPQuQM4CdsvFJwVGdNCZb58PDF2EgoH3NMeZNyTHeq6DXLuJojijhC4J84wvuC, claim 4074 ms PXJMR7qF566pFvLfYab2Bx77c6neyQ4fLtrFd9Bhm6yMqxFCxQyQCUhSfnUKzk1s54ayznkrr6xfis7f2xeKW6G
+- run 7: pay 2552 ms KAjeraG2Ac8fNdtohw4VNazn1Tbs7zfH94pNcBDfQFrAsr1yR6yALsvCykyJ5UNBV5TmFWxLYDnP1ws2zDm42nw, claim 4156 ms 4cRbciuFR9V8LK7SGW9j8DH9dmisoyUa7ZE4xh2pyuxVNWvGoJvKHLLzDGAmRi5guYjYFtoMrG4ugmj4Q76wBy1Q
+- run 8: pay 2584 ms 4SLcYABKK7gkvx4rXCr1edEXXovYXAoqXcAWgwfR76JLHaE5FjY3aWMABfVUx4qHPQNwDyFBZGJTyANBiyUGEN4B, claim 4452 ms 55fcXwdDNHXXUCRmBz3KaGo9RBJaLAQHPJfB6NrhGJmfnUybBiJPsCVHyVrXDtvaff4Gqq6nKeG3bvn8E4MPP4PG
+- run 9: pay 2555 ms 2GTmAAE9HJTSxjxY3gMZUeAWmTdwaBusud5o83WTcYPXptLmxpDNkdzGZLcfvY43619pBtHXHxE4rsjn68wCYvTo, claim 4040 ms 5PvgeEmYBMWZ6RdFaCtERGV3WPyCLZeq7imq1p9VEfB7RAp5yGnNvT1su4d4pwcUpgLxufL7657ba1gq3Xt994Ve
+- run 10: pay 2583 ms 3s1syTqXQ3QUsY3mPxAgD39pufnejSTSeo44WgDGPGGox7yU6WiwjbiWAiRgyTQWnZrQC87qbT4kf4RsF8E2ZAuD, claim 4173 ms 5YtcuBM7GsPc6aiVbQ6sMtiWHLBVXndcphQTXLspR4o7HyWY5zQqB1SV8QhEzgAbMZdp1FwPZnssLHRmPaibRaq

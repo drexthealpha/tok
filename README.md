@@ -98,7 +98,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 | Live page | https://drexthealpha.github.io/tok/ ([Pages workflow](.github/workflows/pages.yml)) |
 | Server and Kora fee relayer | https://tok-server.onrender.com/health ([Dockerfile](Dockerfile), [Kora config](deploy/kora.toml)); up or down badge above, uptime check every 10 minutes from Supabase's scheduler ([SQL](supabase/hosted/uptime.sql)) |
 | Android app | [Release v1.0.1](https://github.com/drexthealpha/tok/releases/tag/v1.0.1), signed with Sigstore |
-| Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.88 s, INP 64 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
+| Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
 
 ## Repo quality
 
@@ -161,7 +161,7 @@ Every part below has tests. CI runs them on every push except the checks that ne
 | 15 | Tok as a Solana Action | the endpoint returns a valid deposit, and a deposit made through it is claimable | `tests/pay.test.ts`, CI |
 | 16 | Solana Pay and merchant refunds | paid with a reference; found by the reference; refund goes to the owner of the debited account, not the fee payer; a second refund is refused | `tests/pay.test.ts`, CI; live run |
 | 17 | Android app for Seeker (Mobile Wallet Adapter) | the APK builds in CI; inside the app the phone's wallet signs pay, claim and chat in place of the passkey | `android/`, `web/test/mwa.test.ts`, CI. On a phone: not run yet |
-| 18 | Core Web Vitals | measured on the live page | `tests/e2e/cwv.ts`, outside CI: p75 of 5 runs: LCP 1.88 s, INP 64 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
+| 18 | Core Web Vitals | measured on the live page | `tests/e2e/cwv.ts`, outside CI: p75 of 5 runs: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
 | + | Email wallet (Pollar) | a receiver without passkeys signs in by email, gets a Pollar Solana wallet, receives the link, and sends with fees paid by Pollar | `web/test/pollar.test.ts`, CI. Live, 28 Nov: a person signed in by email, received a 0.30 USDC link into the Pollar wallet ([5yzejpmH…](https://explorer.solana.com/tx/5yzejpmHVkKZZgiWDr6Mz9xrZb5vmR5cZybk7X7AjqaqyeqvEFRxWSaGgEmo4gAp1qBxYDxGEMG8bK12WwgDJWYY?cluster=devnet)) and sent 0.10 on with the fee paid by Pollar ([4R8tuqkY…](https://explorer.solana.com/tx/4R8tuqkYwqbg7rVEUfQPSXaAxuErU3mQyL7Z4JUjFyH7MRiCK4PzYYBBE71qZkuL9tvbdY7cF4U8XWZy2REdJ8Vp?cluster=devnet)) |
 
 Checks outside CI, with their results:
@@ -170,7 +170,7 @@ Checks outside CI, with their results:
 |---|---|---|
 | Argon2id time per try (64 MiB, 3 passes) | Emulated low-end Android (Chromium, CPU 4x and 6x slower), 28 Nov 2026 | 1.7 s and 1.9 s. On a real slowest phone: not run yet (the Wallet screen has "Measure one pass phrase try") |
 | Mobile Wallet Adapter pay and claim on a phone | Android phone with a Solana wallet app | Not run yet: needs a real phone with a wallet app |
-| Core Web Vitals on the live page | Chromium, phone size, CPU 4x slower, slow 4G, 27 Nov 2026 | p75 of 5 runs: LCP 1.88 s, INP 64 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
+| Core Web Vitals on the live page | Chromium, phone size, CPU 4x slower, slow 4G, 28 Nov 2026 | p75 of 5 runs: LCP 1.37 s, INP 72 ms, CLS 0 (one run of the 5 had INP 320 ms) (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
 | Chat apps' own browsers and passkeys | Emulated user agents of WhatsApp and Telegram on Android and iPhone, 28 Nov 2026 | All four show "Open in your browser" and the email option; Chrome on Android shows the passkey button ([screenshots](docs/images/phone-checks)). Inside the real apps: not run yet. From the docs read on day 1: Telegram on Android and Instagram use their own WebView, where passkeys fail; Android Custom Tabs work |
 
 ## Against the best (measured)
@@ -181,8 +181,8 @@ For each judging signal: the best measured result we could read anywhere, and To
 |---|---|---|---|
 | Real-world impact: cost to send money | World Bank global average cost of sending $200 (Q3 2025), https://remittanceprices.worldbank.org/ | 6.36% of the amount | 0% to sender and receiver. The makers pay 3,377,880 lamports per pay link (fees plus rent, read from devnet transactions) |
 | Product clarity: actions to pay | WeChat red packet, when both people have WeChat | 3 taps plus the amount | Sender: Pay, passkey, choose the chat, Send: 4 or 5 actions plus the amount (counter on screen). Receiver: 3 (tap link, Receive, passkey), 4 with "Open in your browser", and no app, bank card or SOL. When both people already use WeChat, WeChat needs fewer taps |
-| Demo quality: time until the money is usable | UK Faster Payments: "within seconds" (HSBC); FedNow design target: under 20 s | seconds | Pay tap to confirmed deposit: median 4.4 s, slowest 11.5 s. Link opened to confirmed claim: median 5.3 s, slowest 14.1 s (10 runs on the live page, 28 Nov 2026; each claim also makes the new wallet) |
-| Deployment: Core Web Vitals | Web Almanac 2025: share of mobile sites passing all three | 48% | p75 of 5 runs: LCP 1.88 s, INP 64 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
+| Demo quality: time until the money is usable | UK Faster Payments: "within seconds" (HSBC); FedNow design target: under 20 s | seconds | Pay tap to confirmed deposit: median 2.6 s, slowest 2.7 s. Link opened to confirmed claim: median 4.2 s, slowest 4.5 s (10 runs of 0.01 USDC on the live page, 28 Nov 2026 evening; each claim also makes the new wallet). An earlier batch the same morning: medians 4.4 s and 5.3 s, slowest 11.5 s and 14.1 s |
+| Deployment: Core Web Vitals | Web Almanac 2025: share of mobile sites passing all three | 48% | p75 of 5 runs: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
 | Repo quality: OpenSSF Scorecard | kubernetes/kubernetes, 16 Nov 2026 | 7.6 / 10 | 7.2 / 10 on 28 Nov 2026 (4.6 the night before), after branch protection and signed releases were added. Below kubernetes: code review by a second person, the Best Practices badge and a project age over 90 days are still missing |
 | Fee to the user | UK Faster Payments | £0 | 0 USDC and 0 SOL on devnet |
 | Solana depth | | | 13 capabilities: secp256r1 passkeys (Swig), Anchor program (upgrade key removed, reproducible build matched to devnet), LiteSVM, Kora fee sponsorship, @solana/kit, Actions, Actions in a chat, Solana Pay with reference, Mobile Wallet Adapter, token program read from the mint, Solflare cash-out path, devnet USDC |
