@@ -32,6 +32,8 @@ const CAPTION = `
     document.body.style.paddingTop = t ? el.offsetHeight + 8 + 'px' : '';
   };`;
 
+const videoStart = new Map<Page, number>();
+
 async function phone(browser: Browser, sub: string, passkey: boolean) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 720 },
@@ -39,6 +41,8 @@ async function phone(browser: Browser, sub: string, passkey: boolean) {
     userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile Safari/537.36',
   });
   const page = await ctx.newPage();
+  // Playwright starts this page's video when the page is made.
+  videoStart.set(page, Date.now());
   page.setDefaultNavigationTimeout(90_000);
   if (passkey) {
     const cdp = await ctx.newCDPSession(page);
@@ -55,7 +59,6 @@ const see = (p: Page, text: string | RegExp, ms = 120_000) => p.getByText(text).
 
 const browser = await chromium.launch({ headless: false });
 try {
-  const ctxStart = Date.now();
   const a = await phone(browser, 'a', true);
   const b = await phone(browser, 'b', false);
   await a.goto(SITE + 'w');
@@ -108,7 +111,7 @@ try {
   await a.waitForTimeout(6000);
   mark();
 
-  const skip = (recStart - ctxStart) / 1000;
+  const skips = [a, b].map((p) => (recStart - videoStart.get(p)!) / 1000);
   await a.context().close();
   await b.context().close();
   const va = join(dir, 'a', readdirSync(join(dir, 'a'))[0]!);
@@ -118,13 +121,13 @@ try {
   const slots = [8, 20, 40, 32, 10];
   const parts: string[] = [];
   for (let i = 0; i < slots.length; i++) {
-    const s = skip + marks[i]!;
-    const e = skip + marks[i + 1]!;
-    const f = Math.max(1, (e - s) / slots[i]!);
+    const len = marks[i + 1]! - marks[i]!;
+    const f = Math.max(1, len / slots[i]!);
     const label = f > 1.05 ? `${f.toFixed(1)}x speed` : 'real time';
-    console.log(`section ${i + 1}: ${(e - s).toFixed(1)} s recorded, ${slots[i]} s slot, ${label}`);
+    console.log(`section ${i + 1}: ${len.toFixed(1)} s recorded, ${slots[i]} s slot, ${label}`);
     for (const [k, inp] of ['0', '1'].entries()) {
-      parts.push(`[${inp}:v]trim=start=${s.toFixed(2)}:end=${e.toFixed(2)},setpts=(PTS-STARTPTS)/${f.toFixed(4)}[${k ? 'b' : 'a'}${i}]`);
+      const s = skips[k]! + marks[i]!;
+      parts.push(`[${inp}:v]trim=start=${s.toFixed(2)}:end=${(s + len).toFixed(2)},setpts=(PTS-STARTPTS)/${f.toFixed(4)}[${k ? 'b' : 'a'}${i}]`);
     }
     parts.push(
       `[a${i}][b${i}]hstack=inputs=2,pad=1280:720:(ow-iw)/2:0:color=0x0b0d10,drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':text='${label}':x=w-tw-24:y=24:fontsize=24:fontcolor=0x9aa4b2[s${i}]`,

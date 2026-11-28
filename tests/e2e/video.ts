@@ -7,7 +7,7 @@
  * Run: npx tsx tests/e2e/video.ts <spoken wav for the voice message> <out.mp4>
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
 import ffmpeg from 'ffmpeg-static';
@@ -24,12 +24,16 @@ const CAPTION = `
     if (!el) {
       el = document.createElement('div');
       el.id = '__cap';
-      el.style.cssText = 'position:fixed;left:8px;right:8px;top:52px;z-index:99;background:rgba(61,220,151,.95);color:#062016;font:600 15px system-ui;padding:8px 10px;border-radius:10px;text-align:center';
+      el.style.cssText = 'position:fixed;left:8px;right:8px;top:4px;z-index:99;background:rgba(61,220,151,.95);color:#062016;font:600 15px system-ui;padding:8px 10px;border-radius:10px;text-align:center';
       document.documentElement.appendChild(el);
     }
     el.textContent = t;
     el.style.display = t ? 'block' : 'none';
+    // Push the page down under the caption so it never covers the screen.
+    document.body.style.paddingTop = t ? el.offsetHeight + 8 + 'px' : '';
   };`;
+
+const videoStart = new Map<Page, number>();
 
 async function phone(browser: Browser, label: string, sub: string) {
   const ctx = await browser.newContext({
@@ -38,6 +42,8 @@ async function phone(browser: Browser, label: string, sub: string) {
     userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile Safari/537.36',
   });
   const page = await ctx.newPage();
+  // Playwright starts this page's video when the page is made.
+  videoStart.set(page, Date.now());
   page.setDefaultNavigationTimeout(90_000);
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('WebAuthn.enable');
@@ -66,7 +72,6 @@ const at = () => `${((Date.now() - t0) / 1000).toFixed(0)} s`;
 let pages: Page[] = [];
 process.on('unhandledRejection', () => undefined);
 try {
-  const ctxStart = Date.now();
   const a = await phone(browser, 'A', 'a');
   const b = await phone(browser, 'B', 'b');
   pages = [a, b];
@@ -229,7 +234,10 @@ try {
     await p.getByRole('button', { name: 'Move', exact: true }).click().catch(() => undefined);
     await see(p, 'Moved', 60_000).catch(() => console.log('hand-back did not finish on one phone'));
   }
-  const skip = (recStart - ctxStart) / 1000;
+  // Where the demo starts in each page's own video.
+  const skips = [a, b].map((p) => (recStart - videoStart.get(p)!) / 1000);
+  writeFileSync(join(dir, 'marks.json'), JSON.stringify({ marks, skips }));
+  console.log('marks ' + marks.map((m) => m.toFixed(1)).join(' ') + ' skips ' + skips.map((k) => k.toFixed(1)).join(' '));
   await a.context().close();
   await b.context().close();
   const va = join(dir, 'a', readdirSync(join(dir, 'a'))[0]!);
@@ -241,13 +249,13 @@ try {
   const parts: string[] = [];
   const labels: string[] = [];
   for (let i = 0; i < slots.length; i++) {
-    const s = skip + marks[i]!;
-    const e = skip + marks[i + 1]!;
-    const f = Math.max(1, (e - s) / slots[i]!);
+    const len = marks[i + 1]! - marks[i]!;
+    const f = Math.max(1, len / slots[i]!);
     const label = f > 1.05 ? `${f.toFixed(1)}x speed` : 'real time';
     labels.push(`${slots[i]} s slot: ${label}`);
     for (const [k, inp] of ['0', '1'].entries()) {
-      parts.push(`[${inp}:v]trim=start=${s.toFixed(2)}:end=${e.toFixed(2)},setpts=(PTS-STARTPTS)/${f.toFixed(4)}[${k ? 'b' : 'a'}${i}]`);
+      const s = skips[k]! + marks[i]!;
+      parts.push(`[${inp}:v]trim=start=${s.toFixed(2)}:end=${(s + len).toFixed(2)},setpts=(PTS-STARTPTS)/${f.toFixed(4)}[${k ? 'b' : 'a'}${i}]`);
     }
     parts.push(
       `[a${i}][b${i}]hstack=inputs=2,pad=1280:720:(ow-iw)/2:0:color=0x0b0d10,drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':text='${label}':x=w-tw-24:y=24:fontsize=24:fontcolor=0x9aa4b2[s${i}]`,
