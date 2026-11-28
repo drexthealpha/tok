@@ -61,6 +61,7 @@ export function App() {
       <div class="top">
         <span class="brand">Tok</span>
         <span class="row-gap">
+          <a class="src" href="https://drexthealpha.github.io/tok/demo.mp4">Video</a>
           <a class="src" href="https://github.com/drexthealpha/tok">Source</a>
           <span class="net">devnet, test money</span>
         </span>

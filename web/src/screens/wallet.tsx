@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { isAddress } from '@solana/kit';
-import { ARGON2_SETTINGS, formatAmount, parseAmount, summarise, timeOneTry } from '@tok/core';
+import { ARGON2_SETTINGS, CLAIM_PROGRAM, formatAmount, parseAmount, summarise, timeOneTry } from '@tok/core';
 import { useMe } from '../me';
 import { balance, cancel, refreshSent, returnExpired, runs, sendTo, sentLinks, type SentLink } from '../tok';
 import { EXPLORER_ADDR } from '../config';
@@ -127,6 +127,8 @@ export function WalletScreen() {
       <div class="small">{LOSS}</div>
       <div class="small">
         <a href={EXPLORER_ADDR(w.swig)} target="_blank" rel="noreferrer">Swig wallet account</a>
+        {' · '}
+        <a href={EXPLORER_ADDR(CLAIM_PROGRAM)} target="_blank" rel="noreferrer">Claim program</a>
       </div>
     </div>
   );

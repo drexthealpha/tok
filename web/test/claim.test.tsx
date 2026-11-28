@@ -50,7 +50,13 @@ vi.mock('../src/passkey', async (orig) => {
   return {
     ...real,
     passkeysAvailable: async () => (globalThis as { __passkeys?: boolean }).__passkeys ?? true,
-    createPasskey: async () => ({ credentialId: 'AA', publicKey: '02' + '11'.repeat(32) }),
+    createPasskey: async () => {
+      // Like a browser whose passkey prompt was closed or timed out.
+      if ((globalThis as { __passkeyFail?: boolean }).__passkeyFail) {
+        throw new DOMException('The operation either timed out or was not allowed. See: https://www.w3.org/TR/webauthn-2/#sctn-privacy-considerations-client.', 'NotAllowedError');
+      }
+      return { credentialId: 'AA', publicKey: '02' + '11'.repeat(32) };
+    },
   };
 });
 
@@ -115,11 +121,12 @@ describe('claim page (part 4)', () => {
     }
   });
 
-  it('shows Claiming, then Received with the signature', async () => {
+  it('asks for the face or fingerprint while the passkey prompt is open, then Claiming, then Received', async () => {
     const root = await mount(secret);
     const b = [...root.querySelectorAll('button')].find((x) => x.textContent?.includes('Receive'))!;
     act(() => b.click());
-    expect(root.textContent).toContain('Claiming');
+    expect(root.textContent).toContain('Confirm with your face or fingerprint');
+    expect(root.textContent).not.toContain('Claiming');
     for (let i = 0; i < 10; i++) await tick();
     expect(root.textContent).toContain('Received');
     expect(root.textContent).toContain('5xSignatureF');
@@ -132,6 +139,18 @@ describe('claim page (part 4)', () => {
     await click(root, 'Receive');
     expect(root.textContent).toContain('already claimed');
     relayResult.fail = null;
+    await click(root, 'Try again');
+    expect(root.textContent).toContain('Received');
+  });
+
+  it('says in one plain sentence when no passkey was made, and Try again works', async () => {
+    (globalThis as { __passkeyFail?: boolean }).__passkeyFail = true;
+    const root = await mount(secret);
+    await click(root, 'Receive');
+    expect(root.textContent).toContain('No passkey was made');
+    expect(root.textContent).not.toContain('w3.org');
+    expect(root.textContent).not.toContain('Claiming');
+    (globalThis as { __passkeyFail?: boolean }).__passkeyFail = false;
     await click(root, 'Try again');
     expect(root.textContent).toContain('Received');
   });

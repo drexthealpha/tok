@@ -19,9 +19,24 @@ type View =
   | { s: 'locked' }
   | { s: 'gone' }
   | { s: 'ready'; opened: OpenedLink }
+  | { s: 'confirming'; opened: OpenedLink }
   | { s: 'claiming'; opened: OpenedLink }
   | { s: 'received'; opened: OpenedLink; signature: string; byEmail?: boolean }
   | { s: 'failed'; opened: OpenedLink; reason: string };
+
+/**
+ * One plain sentence for a failed passkey step. Browsers report a closed, timed-out
+ * or impossible passkey prompt as NotAllowedError, with a message that points
+ * at the WebAuthn spec; the receiver needs to know what to do instead.
+ */
+export function plainReason(e: unknown): string {
+  const err = e as { name?: string; message?: string };
+  const m = err?.message ?? String(e);
+  if (err?.name === 'NotAllowedError' || err?.name === 'AbortError' || /w3\.org|not allowed|timed out/i.test(m)) {
+    return 'No passkey was made: the prompt was closed or timed out, or this browser cannot make one. Try again, or receive with email.';
+  }
+  return m;
+}
 
 export function ClaimScreen() {
   const openedAt = useState(() => performance.now())[0];
@@ -48,14 +63,21 @@ export function ClaimScreen() {
 
   async function doClaim(opened: OpenedLink) {
     counter.add();
-    setView({ s: 'claiming', opened });
     try {
       let p = inApp() ? MWA_MARK : savedPasskey();
-      if (inApp()) await connectWallet();
+      if (inApp()) {
+        setView({ s: 'confirming', opened });
+        await connectWallet();
+      }
       if (!p) {
-        p = await createPasskey();
+        // The face or fingerprint prompt is open until the passkey returns.
+        setView({ s: 'confirming', opened });
+        p = await createPasskey().catch((e: unknown) => {
+          throw new Error(plainReason(e));
+        });
         counter.add(); // the face or fingerprint prompt answered
       }
+      setView({ s: 'claiming', opened });
       const signature = await claim(p, opened, openedAt);
       setView({ s: 'received', opened, signature });
     } catch (e) {
@@ -131,7 +153,7 @@ export function ClaimScreen() {
         </form>
       )}
 
-      {(view.s === 'ready' || view.s === 'claiming' || view.s === 'received' || view.s === 'failed') && view.opened.record && (
+      {(view.s === 'ready' || view.s === 'confirming' || view.s === 'claiming' || view.s === 'received' || view.s === 'failed') && view.opened.record && (
         <div class="state">
           <div class="big">{formatAmount(view.opened.record.amount)} USDC</div>
           <div class="small">from {view.opened.record.sender.slice(0, 4)}…{view.opened.record.sender.slice(-4)}</div>
@@ -169,6 +191,13 @@ export function ClaimScreen() {
         </details>
       )}
 
+      {view.s === 'confirming' && (
+        <div class="state">
+          <div class="spinner" />
+          <div>Confirm with your face or fingerprint</div>
+        </div>
+      )}
+
       {view.s === 'claiming' && (
         <div class="state">
           <div class="spinner" />
@@ -180,6 +209,9 @@ export function ClaimScreen() {
         <div class="stack">
           <div class="bad" role="alert">{view.reason}</div>
           <button class="primary" onClick={() => doClaim(view.opened)}>Try again</button>
+          {pollarReady && !inApp() && (
+            <EmailClaim opened={view.opened} openedAt={openedAt} onDone={(signature) => setView({ s: 'received', opened: view.opened, signature, byEmail: true })} />
+          )}
         </div>
       )}
 

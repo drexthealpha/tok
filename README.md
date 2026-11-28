@@ -88,6 +88,8 @@ Frames from the demo video, devnet, 28 Nov 2026.
 | 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.6x |
 | 6 | Open source, program address | real time |
 
+The Wallet screen in the video shows the times measured on that window (phone B: 2 claims, median 5.7 s, while this PC was also recording video); the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
+
 The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the live page with two virtual passkeys and logs the time of every step.
 
 ## Deployment
@@ -126,7 +128,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 
 1. **Pay.** The page makes a new random key pair on the sender's phone: the claim key. The sender's passkey wallet deposits the USDC into a claim account of Tok's program, tied to the claim key's public key. The claim key's secret goes in the link after `#`.
 2. **Send.** The phone's share sheet opens with the link. The browser never sends the part after `#` to Tok's web server. The chat service that carries the message does store the whole link, so anyone who can read the message can claim first, unless the sender turned on a pass phrase. The Pay screen says this.
-3. **Receive.** The receiver's page reads the claim key from the link, makes a passkey, and sends one transaction: create the receiver's wallet, then claim with the claim key's signature. **Claiming**, then **Received** with the signature, or the reason and **Try again**.
+3. **Receive.** The receiver's page reads the claim key from the link, makes a passkey, and sends one transaction: create the receiver's wallet, then claim with the claim key's signature. The page says **Confirm with your face or fingerprint** while the passkey prompt is open, then **Claiming**, then **Received** with the signature; or the reason, **Try again** and the form to receive with email instead.
 4. **After.** The receiver can **Send back** or **Move to my wallet** (any Solana address, for example Solflare, where MoneyGram cash-out is offered in 170 countries and territories). The sender can **Cancel** before a claim. An unclaimed link goes back to the sender after 7 days: the sender's page sends that call when it opens, and the caller receives nothing.
 
 ```
@@ -147,7 +149,7 @@ Every part below has tests. CI runs them on every push except the checks that ne
 | 1 | Claim program (Anchor): deposit, claim, cancel, return after 7 days | deposit records sender, amount, claim key, expiry and rent payer; claim needs the claim key's signature; a second claim fails; only the sender cancels; return fails before day 7 and pays only the sender after (clock moved in LiteSVM); rent goes only to the recorded rent payer | `tests/claim.test.ts`, CI |
 | 2 | Passkey wallet (Swig, secp256r1) | wallet made with the makers paying; a WebAuthn-format passkey signature moves USDC; another passkey or no signature fails; a passkey wallet pays a link and another claims it | `tests/wallet.test.ts` (real Swig program in LiteSVM), CI |
 | 3 | Fee payer (Kora) and allow list | a user with 0 SOL gets a wallet through the live Kora and the makers pay fee and rent; a program off the allow list is refused; a transfer signed only by the fee payer fails | `server/test/relay.test.ts`, `tests/devnet/kora.test.ts` (live), CI |
-| 4 | Web page: pay and claim | the part after `#` is sent to no server; Claiming, Received, Try again; Open in your browser; the warning sentence; the day-7 return call; the two logged times | `web/test/*.test.ts*`, CI; live run `tests/e2e/live.ts` |
+| 4 | Web page: pay and claim | the part after `#` is sent to no server; "Confirm with your face or fingerprint" while the passkey prompt is open, then Claiming, Received; one plain sentence and Try again when no passkey was made; Open in your browser; the warning sentence; the day-7 return call; the two logged times | `web/test/*.test.ts*`, CI; live run `tests/e2e/live.ts` |
 | 5 | Pass phrase (4 words, Argon2id) | encrypts and decrypts; a wrong phrase fails; the link alone does not hold the key; live: wrong words refused, right words claimed | `packages/core/test`, CI; live run |
 | 6 | Send back and Cancel | send back pays the sender recorded in the claim; cancel before a claim returns the USDC; cancel after a claim fails | CI; live run |
 | 7 | Move to my wallet | moves USDC to a typed address; a malformed address is refused before signing | CI; live run |
