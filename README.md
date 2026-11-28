@@ -16,7 +16,7 @@ Solana devnet. Test money only: devnet USDC has no value.
 
 ## Try it on one phone (30 seconds)
 
-Each of links 1 to 19 below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on the live page. Open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec, a link nobody received can only be returned to its sender.
+Each link below holds 0.01 devnet USDC, paid from a Tok wallet on the live page (links 1 to 19 on 28 Nov 2026, link 20 on 29 Nov, replacing one received by the real phone in the demo video). Open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec (link 20: 6 Dec), a link nobody received can only be returned to its sender.
 
 1. https://drexthealpha.github.io/tok/c#kHEb7MpMHtHxhrJiJrV1v6pFL1rhT6PbTkNgmYjUUwsyd
 2. https://drexthealpha.github.io/tok/c#kCvTLh1tVWtHddtauCHcdbEoLfeARNPvzsuCsoG3CXgqD
@@ -37,7 +37,7 @@ Each of links 1 to 19 below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a T
 17. https://drexthealpha.github.io/tok/c#kHttSQXxSKYcjwGs2mt3wCWW5k1BPSRphrEyuiytAguzz
 18. https://drexthealpha.github.io/tok/c#k9YAa1Rrg5LXYws22T4QbkWSj4jPx4xZnhmMCJPedCwED
 19. https://drexthealpha.github.io/tok/c#k7zwAbrhyc1KmAV5aZgV6RkrgitdB37XiKMMJ4xXh31R9
-20. Received on 28 Nov by the real Android phone in the demo video ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet))
+20. https://drexthealpha.github.io/tok/c#k6M5Vdz9P3zwCvbsyLYkokm1QnQ2NxYuirqpDo9XzYB77
 
 ## Try it (two phones, about 2 minutes)
 
@@ -84,8 +84,8 @@ Frames from the demo video, devnet, 28 Nov 2026.
 | 1 | The one line | real time |
 | 2 | Phone A pays 0.05 USDC into a link | real time |
 | 3 | Phone B opens the link, receives into a new wallet | real time |
-| 3b | A real Android phone: the link arrives in WhatsApp, opens in Chrome, Receive, the phone creates a passkey, Received ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet)). Android hides the screen while it checks the fingerprint or screen lock; that 32 s plays at 8.1x. The chat and the account name are covered | real time, one part 8.1x |
-| 4 | Chat: message with a preview (Firecrawl), request, split, voice with its text (ElevenLabs), a Solana Action as buttons | real time |
+| 3b | A real Android phone: the link arrives in WhatsApp, opens in Chrome, Receive, the phone creates a passkey, Received ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet)). Android hides the screen while it checks the fingerprint or screen lock; that 32 s plays at 8.1x. The chat and the account name are covered. This part was recorded before a fix, so the page shows the Pay screen for about 2 s while it loads; a claim link now shows a spinner instead | real time, one part 8.1x |
+| 4 | Chat: message with a preview (Firecrawl), request, split, voice with its text (ElevenLabs), a Solana Action as buttons, tapped and paid by phone B | real time |
 | 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.6x |
 | 6 | Open source, program address | real time |
 
