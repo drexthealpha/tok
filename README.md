@@ -12,11 +12,11 @@ Solana devnet. Test money only: devnet USDC has no value.
 | Demo video | [Watch (2:52)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
-| Optional Android app | [Release v1.0.6](https://github.com/drexthealpha/tok/releases/tag/v1.0.6): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
+| Optional Android app | [Release v1.0.7](https://github.com/drexthealpha/tok/releases/tag/v1.0.7): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
 
 ## Try it on one phone (30 seconds)
 
-Each link below holds 0.01 devnet USDC, paid from a Tok wallet on the live page (links 1 to 19 on 28 Nov 2026, link 20 on 29 Nov, replacing one received by the real phone in the demo video). Open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec (link 20: 6 Dec), a link nobody received can only be returned to its sender.
+Each link below holds 0.01 devnet USDC, paid from Tok wallets on the live page (links 1 to 19 from one wallet, link 20 from another) (links 1 to 19 on 28 Nov 2026, link 20 on 29 Nov, replacing one received by the real phone in the demo video). Open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec (link 20: 6 Dec), a link nobody received can only be returned to its sender.
 
 1. https://drexthealpha.github.io/tok/c#kHEb7MpMHtHxhrJiJrV1v6pFL1rhT6PbTkNgmYjUUwsyd
 2. https://drexthealpha.github.io/tok/c#kCvTLh1tVWtHddtauCHcdbEoLfeARNPvzsuCsoG3CXgqD
@@ -77,7 +77,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 
 ## Demo quality
 
-[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:52, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey; the browser-window parts show an action counter. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (2.1 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 45 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
+[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:52, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey; the browser-window parts show an action counter. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (2.1 s); after that nothing is cut out within each recording (the real-phone part is a second recording, placed after the receive section), and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 45 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
 
 | Section | Shows | Speed |
 |---|---|---|
@@ -89,7 +89,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 | 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.7x |
 | 6 | Open source, program address | real time |
 
-The browser-window parts of both videos were recorded on 28 Nov before three small changes to the live page: the **Video** and **Program** links in its top bar, and the **Confirm with your face or fingerprint** step while the passkey prompt is open (the real-phone part, recorded later, shows the Video link and that step). The Wallet screen in the video shows the times measured in that window, while this PC was also recording video; the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
+The two videos were recorded at different times: the Pollar video (28 Nov) before the **Video** and **Program** links and the **Confirm with your face or fingerprint** step were added to the live page, the real-phone part (28 Nov, late) after the **Video** link and that step but before the **Program** link, and the demo's browser-window parts (29 Nov) on the build that is live now. The Wallet screen in the video shows the times measured in that window, while this PC was also recording video; the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
 
 The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the live page with two virtual passkeys and logs the time of every step.
 
@@ -100,7 +100,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 | Claim program, devnet, upgrade key removed | [`2pZCUF…qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet); removal [`oeRHvxtC…`](https://explorer.solana.com/tx/oeRHvxtCogxRzVctWjgeTze5oRBLDyEo3LvXpFWuo7rBYFwa3DCThFB8KMTZvEw5LRvLAwTTgvRfswvxYfrLbhZ?cluster=devnet) |
 | Live page | https://drexthealpha.github.io/tok/ ([Pages workflow](.github/workflows/pages.yml)) |
 | Server and Kora fee relayer | https://tok-server.onrender.com/health ([Dockerfile](Dockerfile), [Kora config](deploy/kora.toml)); up or down badge above, uptime check every 10 minutes from Supabase's scheduler ([SQL](supabase/hosted/uptime.sql)) |
-| Android app | [Release v1.0.6](https://github.com/drexthealpha/tok/releases/tag/v1.0.6), signed with Sigstore |
+| Android app | [Release v1.0.7](https://github.com/drexthealpha/tok/releases/tag/v1.0.7), signed with Sigstore |
 | Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
 
 ## Repo quality
