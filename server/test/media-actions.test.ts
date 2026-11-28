@@ -89,7 +89,9 @@ describe('Tok as a Solana Action (part 15)', () => {
     const g = await app.request('/api/actions/pay');
     expect(g.headers.get('x-blockchain-ids')).toBe('solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1');
     expect(g.headers.get('access-control-allow-origin')).toBe('*');
-    const meta = (await g.json()) as { links: { actions: unknown[] } };
+    const meta = (await g.json()) as { icon: string; links: { actions: unknown[] } };
+    // The icon is a file the live page serves (the Actions spec takes SVG, PNG or WebP).
+    expect(meta.icon).toBe(`${SITE}/icon.svg`);
     expect(meta.links.actions.length).toBeGreaterThan(0);
 
     const user = await generateKeyPairSigner();

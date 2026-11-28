@@ -73,7 +73,7 @@ export function mountActions(app: Hono, d: ActionDeps) {
     c.json(
       {
         type: 'action',
-        icon: `${d.site}/icon.png`,
+        icon: `${d.site}/icon.svg`,
         title: 'Pay with a Tok link',
         description: 'Put devnet USDC into a link. Anyone you send the link to can receive it with a passkey. Devnet, test money.',
         label: 'Pay',
