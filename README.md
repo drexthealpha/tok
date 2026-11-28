@@ -16,7 +16,7 @@ Solana devnet. Test money only: devnet USDC has no value.
 
 ## Try it on one phone (30 seconds)
 
-Each of links 1 to 19 below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on the live page. Open one on a phone, tap **Receive**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec, a link nobody received can only be returned to its sender.
+Each of links 1 to 19 below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on the live page. Open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec, a link nobody received can only be returned to its sender.
 
 1. https://drexthealpha.github.io/tok/c#kHEb7MpMHtHxhrJiJrV1v6pFL1rhT6PbTkNgmYjUUwsyd
 2. https://drexthealpha.github.io/tok/c#kCvTLh1tVWtHddtauCHcdbEoLfeARNPvzsuCsoG3CXgqD
@@ -44,7 +44,7 @@ Each of links 1 to 19 below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a T
 1. Phone A: open the live page, tap **Wallet**, then **Make my wallet**, and confirm with your face or fingerprint.
 2. Phone A: copy the wallet address, open https://faucet.circle.com, pick **Solana Devnet**, paste the address, and get 20 devnet USDC.
 3. Phone A: tap **Pay**, type an amount, tap **Pay**, confirm, and send the link to phone B in WhatsApp or SMS.
-4. Phone B: tap the link. If the chat app's own browser cannot make a passkey, tap **Open in your browser** (or receive by email, below). On a real Android phone, a link tapped in WhatsApp opened in Chrome, where the passkey worked (in the demo video); the "Open in your browser" button was checked with the WhatsApp and Telegram user agents in an emulated phone browser. Tap **Receive**, confirm, and wait for **Received** with the transaction signature.
+4. Phone B: tap the link. If the chat app's own browser cannot make a passkey, tap **Open in your browser** (or receive by email, below). On a real Android phone, a link tapped in WhatsApp opened in Chrome, where the passkey worked (in the demo video); the "Open in your browser" button was checked with the WhatsApp and Telegram user agents in an emulated phone browser. Tap **Receive with face or fingerprint**, confirm, and wait for **Received** with the transaction signature.
 
 No install, no seed phrase, no SOL. The makers pay every network fee and rent deposit.
 
@@ -60,14 +60,14 @@ No install, no seed phrase, no SOL. The makers pay every network fee and rent de
 
 ## Product clarity
 
-The first screen is an amount and one main button, **Pay**, which lights up once an amount is typed; above it is a pass phrase switch and, under it before a wallet exists, **I already have a Tok passkey** ([screen](docs/images/pay.png) after paying, [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
+The first screen is an amount and one main button, **Pay**, which lights up once an amount is typed; above it is a pass phrase switch and, under it before a wallet exists, **I already have a Tok passkey** ([screen](docs/images/pay.png) after paying, [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive with face or fingerprint** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
 
 <img src="docs/images/pay.png" width="160" alt="Paid into a link"> <img src="docs/images/receive.png" width="160" alt="Receive with face or fingerprint"> <img src="docs/images/received.png" width="160" alt="Received, with the signature"> <img src="docs/images/chat.png" width="160" alt="Chat: voice message with its text, a Solana Action as buttons"> <img src="docs/images/shop.png" width="160" alt="A Solana Pay request, refunded">
 
 Frames from the demo video, devnet, 28 Nov 2026.
 
 - Sender: type the amount, **Pay**, confirm with the passkey, then choose the chat and **Send** in the phone's share sheet: 4 actions plus the amount. The demo video counts the 2 inside Tok (**Pay** and the passkey); it runs in browser windows, which have no share sheet, so the link is copied instead.
-- Receiver: tap the link, **Receive**, confirm: 3 actions, 4 if the chat app's own browser needs **Open in your browser**. No app, bank card, recovery phrase or SOL.
+- Receiver: tap the link, **Receive with face or fingerprint**, confirm: 3 actions, 4 if the chat app's own browser needs **Open in your browser**. No app, bank card, recovery phrase or SOL.
 
 ## Real-world impact
 
@@ -77,7 +77,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 
 ## Demo quality
 
-[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:45, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey, with an action counter on screen. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (6.5 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 42 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
+[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:45, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey; the browser-window parts show an action counter. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (6.5 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 42 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
 
 | Section | Shows | Speed |
 |---|---|---|
@@ -89,7 +89,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 | 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.6x |
 | 6 | Open source, program address | real time |
 
-The browser-window parts were recorded on 28 Nov before three small changes to the live page: the **Video** and **Program** links in its top bar, and the **Confirm with your face or fingerprint** step while the passkey prompt is open (the real-phone part, recorded later, shows the Video link and that step). The Wallet screen in the video shows the times measured on that window (phone B: 2 claims, median 5.7 s, while this PC was also recording video); the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
+The browser-window parts of both videos were recorded on 28 Nov before three small changes to the live page: the **Video** and **Program** links in its top bar, and the **Confirm with your face or fingerprint** step while the passkey prompt is open (the real-phone part, recorded later, shows the Video link and that step). The Wallet screen in the video shows the times measured on that window (phone B: 2 claims, median 5.7 s, while this PC was also recording video); the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
 
 The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the live page with two virtual passkeys and logs the time of every step.
 

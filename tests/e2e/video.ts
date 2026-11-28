@@ -177,7 +177,12 @@ try {
   await submit(a, 'solana-action:https://tok-server.onrender.com/api/actions/pay');
   await b.locator('.card.action button', { hasText: '0.01 USDC' }).waitFor({ timeout: 90_000 }).catch(() => undefined);
   step('action');
-  await pause(b, 3000);
+  // Phone B taps the Action's button: its passkey signs the Action's deposit.
+  await cap(b, 'Tap the Action: the passkey signs, the deposit lands on devnet');
+  await b.locator('.card.action button', { hasText: '0.01 USDC' }).click().catch(() => undefined);
+  await see(b, /Paid into a link\. Send it/, 90_000).catch(() => undefined);
+  step('action paid');
+  await pause(b, 2000);
 
   // 2:15 to 2:35: cancel, send back, merchant refund, move to wallet.
   mark();
