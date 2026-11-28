@@ -12,11 +12,11 @@ Solana devnet. Test money only: devnet USDC has no value.
 | Demo video | [Watch (2:45)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
-| Optional Android app | [Release v1.0.4](https://github.com/drexthealpha/tok/releases/tag/v1.0.4): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
+| Optional Android app | [Release v1.0.5](https://github.com/drexthealpha/tok/releases/tag/v1.0.5): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
 
 ## Try it on one phone (30 seconds)
 
-Each link below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on the live page. Open one on a phone, tap **Receive**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec, a link nobody received can only be returned to its sender.
+Each of links 1 to 19 below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on the live page. Open one on a phone, tap **Receive**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec, a link nobody received can only be returned to its sender.
 
 1. https://drexthealpha.github.io/tok/c#kHEb7MpMHtHxhrJiJrV1v6pFL1rhT6PbTkNgmYjUUwsyd
 2. https://drexthealpha.github.io/tok/c#kCvTLh1tVWtHddtauCHcdbEoLfeARNPvzsuCsoG3CXgqD
@@ -37,7 +37,7 @@ Each link below holds 0.01 devnet USDC, paid on 28 Nov 2026 from a Tok wallet on
 17. https://drexthealpha.github.io/tok/c#kHttSQXxSKYcjwGs2mt3wCWW5k1BPSRphrEyuiytAguzz
 18. https://drexthealpha.github.io/tok/c#k9YAa1Rrg5LXYws22T4QbkWSj4jPx4xZnhmMCJPedCwED
 19. https://drexthealpha.github.io/tok/c#k7zwAbrhyc1KmAV5aZgV6RkrgitdB37XiKMMJ4xXh31R9
-20. https://drexthealpha.github.io/tok/c#k7dmv4jiQrhTW2h4g2qg4jTHMjsydV7cVJnZWby1q5RvB
+20. Received on 28 Nov by the real Android phone in the demo video ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet))
 
 ## Try it (two phones, about 2 minutes)
 
@@ -60,7 +60,7 @@ No install, no seed phrase, no SOL. The makers pay every network fee and rent de
 
 ## Product clarity
 
-The first screen is an amount and one main button, **Pay**, which lights up once an amount is typed; under it are a pass phrase switch and, before a wallet exists, **I already have a Tok passkey** ([screen](docs/images/pay.png) after paying, [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
+The first screen is an amount and one main button, **Pay**, which lights up once an amount is typed; above it is a pass phrase switch and, under it before a wallet exists, **I already have a Tok passkey** ([screen](docs/images/pay.png) after paying, [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
 
 <img src="docs/images/pay.png" width="160" alt="Paid into a link"> <img src="docs/images/receive.png" width="160" alt="Receive with face or fingerprint"> <img src="docs/images/received.png" width="160" alt="Received, with the signature"> <img src="docs/images/chat.png" width="160" alt="Chat: voice message with its text, a Solana Action as buttons"> <img src="docs/images/shop.png" width="160" alt="A Solana Pay request, refunded">
 
@@ -89,7 +89,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 | 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.6x |
 | 6 | Open source, program address | real time |
 
-The Wallet screen in the video shows the times measured on that window (phone B: 2 claims, median 5.7 s, while this PC was also recording video); the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
+The browser-window parts were recorded on 28 Nov before three small changes to the live page: the **Video** and **Program** links in its top bar, and the **Confirm with your face or fingerprint** step while the passkey prompt is open (the real-phone part, recorded later, shows the Video link and that step). The Wallet screen in the video shows the times measured on that window (phone B: 2 claims, median 5.7 s, while this PC was also recording video); the timings under [Against the best](#against-the-best-measured) come from 10 runs made without recording video.
 
 The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the live page with two virtual passkeys and logs the time of every step.
 
@@ -100,7 +100,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 | Claim program, devnet, upgrade key removed | [`2pZCUF…qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet); removal [`oeRHvxtC…`](https://explorer.solana.com/tx/oeRHvxtCogxRzVctWjgeTze5oRBLDyEo3LvXpFWuo7rBYFwa3DCThFB8KMTZvEw5LRvLAwTTgvRfswvxYfrLbhZ?cluster=devnet) |
 | Live page | https://drexthealpha.github.io/tok/ ([Pages workflow](.github/workflows/pages.yml)) |
 | Server and Kora fee relayer | https://tok-server.onrender.com/health ([Dockerfile](Dockerfile), [Kora config](deploy/kora.toml)); up or down badge above, uptime check every 10 minutes from Supabase's scheduler ([SQL](supabase/hosted/uptime.sql)) |
-| Android app | [Release v1.0.4](https://github.com/drexthealpha/tok/releases/tag/v1.0.4), signed with Sigstore |
+| Android app | [Release v1.0.5](https://github.com/drexthealpha/tok/releases/tag/v1.0.5), signed with Sigstore |
 | Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
 
 ## Repo quality
@@ -183,7 +183,7 @@ For each judging signal: the best measured result we could read anywhere, and To
 | Signal | Best in the world we found | Its number | Tok, measured on devnet |
 |---|---|---|---|
 | Real-world impact: cost to send money | World Bank global average cost of sending $200 (Q3 2025), https://remittanceprices.worldbank.org/ | 6.36% of the amount | 0% to sender and receiver. The makers pay 3,377,880 lamports per pay link (fees plus rent, read from devnet transactions) |
-| Product clarity: actions to pay | WeChat red packet, when both people have WeChat | 3 taps plus the amount | Sender: Pay, passkey, choose the chat, Send: 4 or 5 actions plus the amount (counter on screen). Receiver: 3 (tap link, Receive, passkey), 4 with "Open in your browser", and no app, bank card or SOL. When both people already use WeChat, WeChat needs fewer taps |
+| Product clarity: actions to pay | WeChat red packet, when both people have WeChat | 3 taps plus the amount | Sender: Pay, passkey, choose the chat, Send: 4 actions plus the amount (the video counts the 2 inside Tok; choosing the chat and Send happen in the phone's share sheet). Receiver: 3 (tap link, Receive, passkey), 4 with "Open in your browser", and no app, bank card or SOL. When both people already use WeChat, WeChat needs fewer taps |
 | Demo quality: time until the money is usable | UK Faster Payments: "within seconds" (HSBC); FedNow design target: under 20 s | seconds | Pay tap to confirmed deposit: median 2.6 s, slowest 2.7 s. Link opened to confirmed claim: median 4.2 s, slowest 4.5 s (10 runs of 0.01 USDC on the live page, 28 Nov 2026 evening; each claim also makes the new wallet). An earlier batch the same morning: medians 4.4 s and 5.3 s, slowest 11.5 s and 14.1 s |
 | Deployment: Core Web Vitals | Web Almanac 2025: share of mobile sites passing all three | 48% | p75 of 5 runs: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
 | Repo quality: OpenSSF Scorecard | kubernetes/kubernetes, 16 Nov 2026 | 7.6 / 10 | 7.2 / 10 on 28 Nov 2026 (4.6 the night before), after branch protection and signed releases were added. Below kubernetes: code review by a second person, the Best Practices badge and a project age over 90 days are still missing |

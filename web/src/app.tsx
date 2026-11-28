@@ -62,6 +62,7 @@ export function App() {
         <span class="brand">Tok</span>
         <span class="row-gap">
           <a class="src" href="https://drexthealpha.github.io/tok/demo.mp4">Video</a>
+          <a class="src" href="https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet">Program</a>
           <a class="src" href="https://github.com/drexthealpha/tok">Source</a>
           <span class="net">devnet, test money</span>
         </span>
