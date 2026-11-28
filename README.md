@@ -1,6 +1,6 @@
 # Tok
 
-Tok reimagines how people interact, transact, or collaborate: pay anyone with a link in the chat app they already use. They tap it, confirm with their face or fingerprint, and the USDC is in their own new Solana wallet. No app, no recovery phrase, no SOL.
+Tok reimagines how people interact, transact, or collaborate: pay anyone with a link in the chat app they already use. They tap it, confirm with their face or fingerprint, and the USDC is in their own new Solana wallet. Nothing to install, no recovery phrase, no SOL.
 
 [![live demo](https://img.shields.io/endpoint?url=https%3A%2F%2Ftok-server.onrender.com%2Fbadge)](https://tok-server.onrender.com/health) [![ci](https://github.com/drexthealpha/tok/actions/workflows/ci.yml/badge.svg)](https://github.com/drexthealpha/tok/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/drexthealpha/tok/badge)](https://scorecard.dev/viewer/?uri=github.com/drexthealpha/tok)
 
@@ -9,10 +9,10 @@ Solana devnet. Test money only: devnet USDC has no value.
 | | |
 |---|---|
 | Live page | https://drexthealpha.github.io/tok/ |
+| Demo video | [Watch (2:08)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
-| Android app for Seeker | [Release v1.0.1](https://github.com/drexthealpha/tok/releases/tag/v1.0.1): `tok-android.apk`, signed with Sigstore |
-| Demo video | [Watch (2:08)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
+| Optional Android app | [Release v1.0.1](https://github.com/drexthealpha/tok/releases/tag/v1.0.1): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
 
 ## Try it on one phone (30 seconds)
 
@@ -60,13 +60,13 @@ No install, no seed phrase, no SOL. The makers pay every network fee and rent de
 
 ## Product clarity
 
-One button on the first screen: **Pay** ([screen](docs/images/pay.png), [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
+The first screen is an amount and one main button, **Pay**, which lights up once an amount is typed; under it are a pass phrase switch and, before a wallet exists, **I already have a Tok passkey** ([screen](docs/images/pay.png) after paying, [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
 
 <img src="docs/images/pay.png" width="160" alt="Paid into a link"> <img src="docs/images/receive.png" width="160" alt="Receive with face or fingerprint"> <img src="docs/images/received.png" width="160" alt="Received, with the signature"> <img src="docs/images/chat.png" width="160" alt="Chat: voice message with its text, a Solana Action as buttons"> <img src="docs/images/shop.png" width="160" alt="A Solana Pay request, refunded">
 
 Frames from the demo video, devnet, 28 Nov 2026.
 
-- Sender: type the amount, **Pay**, confirm with the passkey, choose the chat, **Send**: 4 or 5 actions plus the amount. The demo video counts them on screen.
+- Sender: type the amount, **Pay**, confirm with the passkey, then choose the chat and **Send** in the phone's share sheet: 4 actions plus the amount. The demo video counts the 2 inside Tok (**Pay** and the passkey); it runs in browser windows, which have no share sheet, so the link is copied instead.
 - Receiver: tap the link, **Receive**, confirm: 3 actions, 4 if the chat app's own browser needs **Open in your browser**. No app, bank card, recovery phrase or SOL.
 
 ## Real-world impact
@@ -77,7 +77,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 
 ## Demo quality
 
-[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:08, under 3 minutes): two phones side by side on the live devnet build, with an action counter on screen. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (3.3 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 47 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
+[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:08, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey (a real phone asks for a face or fingerprint at the same steps; the video shows no real phone or chat app), with an action counter on screen. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (3.3 s); after that nothing is cut out, and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 47 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
 
 | Section | Shows | Speed |
 |---|---|---|
@@ -230,7 +230,7 @@ Sources: [docs/CHECKS.md](docs/CHECKS.md) for every day-1 fact, and the links in
 | ElevenLabs | Speech to text under each voice message (recording itself needs no ElevenLabs) | Passed: spoken clip to text in 2.3 s through the live server |
 | Firecrawl | Title and image for ordinary links in the chat; never sees a pay link or anything after `#` | Passed: preview of solana.com; a pay link refused |
 | Solana Mobile | The Android app for Seeker signs with Mobile Wallet Adapter | APK built in CI; phone check not run yet, so this track is not entered yet |
-| Pollar | Email sign-in wallet for receivers whose browser cannot make a passkey; sends with fees paid by Pollar (test mode, devnet) | Passed: email sign-in, a link received into the Pollar wallet, and a send with the fee paid by Pollar. Again on camera, 28 Nov: [Pollar demo video](https://drexthealpha.github.io/tok/pollar.mp4) (1:26, under the track's 2 minutes; the typed email is hidden), received [`3h3gweHg…`](https://explorer.solana.com/tx/3h3gweHgdJefpyx62aTV47YASpt5oCM7KSG62VPdk2R9p5LzUoRhQuq4JWdvDZp7qFgLGwCeHUMtqSJ4u8ByDqTA?cluster=devnet), sent with Pollar paying the fee [`5T8MHHUJ…`](https://explorer.solana.com/tx/5T8MHHUJ8djYQ8JSYakiVivipCh7rHfY83mdYjCDThu4M3hV8uXtdtrb3wEpL6TjKxwnTm4UddKQLKi8t4pNWoK7?cluster=devnet) |
+| Pollar | Email sign-in wallet for receivers whose browser cannot make a passkey; sends with fees paid by Pollar (test mode, devnet) | Passed: email sign-in, a link received into the Pollar wallet, and a send with the fee paid by Pollar. Again on camera, 28 Nov: [Pollar demo video](https://drexthealpha.github.io/tok/pollar.mp4) (1:26; Pollar's qualification requirements on the Dev3pack dashboard ask for 2 minutes at most. Its first three parts play at 3.4x, 1.7x and 5.4x, labelled on screen; the 5.4x part is the email and code typed by hand, and the typed email is hidden), received [`3h3gweHg…`](https://explorer.solana.com/tx/3h3gweHgdJefpyx62aTV47YASpt5oCM7KSG62VPdk2R9p5LzUoRhQuq4JWdvDZp7qFgLGwCeHUMtqSJ4u8ByDqTA?cluster=devnet), sent with Pollar paying the fee [`5T8MHHUJ…`](https://explorer.solana.com/tx/5T8MHHUJ8djYQ8JSYakiVivipCh7rHfY83mdYjCDThu4M3hV8uXtdtrb3wEpL6TjKxwnTm4UddKQLKi8t4pNWoK7?cluster=devnet) |
 
 ### How Pollar is integrated
 
@@ -259,7 +259,7 @@ The server needs `KORA_URL`; `deploy/` holds the Kora config and the Docker imag
 ## Built before vs. during
 
 - Before kick-off (27 Nov 2026, 16:00 WAT): the design text and research notes. They hold no code.
-- During (from 27 Nov 2026, 16:00 WAT): every line of code in this repo.
+- During (from 27 Nov 2026, 16:00 WAT): every line of code in this repo. The first commit ([8c433f5](https://github.com/drexthealpha/tok/commit/8c433f5), 27 Nov 18:05 WAT, two hours after kick-off) adds 8,970 lines: 7,005 of them are lockfiles the package tools generate (`pnpm-lock.yaml` 3,984, `Cargo.lock` 3,021), and the other 1,965 are the claim program, the core library, their tests and CI, written in those two hours with AI coding tools, which the rules allow. Everything after it is in the [commit history](https://github.com/drexthealpha/tok/commits/main).
 - No code from the founder's earlier projects is used.
 - Open-source libraries and programs used, with versions: [docs/LIBRARIES.md](docs/LIBRARIES.md).
 

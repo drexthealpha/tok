@@ -33,18 +33,17 @@ jobs:
           npm install --no-save bs58@6.0.0
           node scripts/fetch-program.mjs 2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH out/tok_claim-devnet.so
           cp android/app/build/outputs/apk/debug/app-debug.apk out/tok-android.apk
+          cp web/public/demo.mp4 out/tok-demo.mp4
+          cp web/public/pollar.mp4 out/tok-pollar.mp4
           cd out && sha256sum * > SHA256SUMS
       - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
       - name: Sign with Sigstore
         run: |
           cd out
-          for f in tok_claim-devnet.so tok-android.apk SHA256SUMS; do
+          for f in tok_claim-devnet.so tok-android.apk tok-demo.mp4 tok-pollar.mp4 SHA256SUMS; do
             cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
           done
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: out/*
-          body: |
-            Tok on Solana devnet. Claim program `2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH` (upgrade key removed).
-            Each file has a Sigstore bundle. Check one with:
-            `cosign verify-blob --bundle tok-android.apk.sigstore.json --certificate-identity-regexp 'https://github.com/drexthealpha/tok/' --certificate-oidc-issuer https://token.actions.githubusercontent.com tok-android.apk`
+          body_path: docs/RELEASE-NOTES.md
