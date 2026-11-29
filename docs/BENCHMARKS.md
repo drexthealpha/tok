@@ -146,7 +146,7 @@ Not in the API (404): anza-xyz/agave, solana-foundation/anchor, sigstore/gitsign
 | CI-Tests | -1 | no pull request found |
 | Branch-Protection | -1 | internal error: ... some github tokens can't read classic branch protection rules |
 
-Caveat: I sampled 30 well-known repos, not the whole index, so 9.5 is the best found, not a proven global maximum.
+Caveat: the repos listed above were sampled (18), not the whole index, so 9.5 is the best found, not a proven global maximum.
 
 ---
 
@@ -193,3 +193,4 @@ Caveat: I sampled 30 well-known repos, not the whole index, so 9.5 is the best f
 - Re-read live on 29 Nov: Debian forky amd64 19,067 good / 292 bad (98.49%); sigstore/timestamp-authority Scorecard 9.5; Jupiter program-id-to-label 112 entries; Wise balance to balance £0.66 on £200 (0.33%).
 - The README names Pix as the best measured availability (the BCB SPI availability index, 99.98%) and gives Visa's 99.9999% as Visa's own stated figure, not an outside measurement.
 - Repo quality: 18 repositories are named above; 9.5 is the best of those. Tok stayed at 7.4 from 01:05 to 02:55 UTC on 29 Nov.
+- Tok's Scorecard reached 7.5 at 03:15 UTC on 29 Nov (Signed-Releases 10).

@@ -137,7 +137,7 @@ export function PayScreen() {
 
       <label class="toggle">
         <span>Pass phrase</span>
-        <input type="checkbox" checked={lock} onChange={(e) => setLock((e.target as HTMLInputElement).checked)} />
+        <input type="checkbox" aria-label="Pass phrase" checked={lock} onChange={(e) => setLock((e.target as HTMLInputElement).checked)} />
       </label>
       <div class="warn">{WARNING}</div>
 
