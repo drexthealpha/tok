@@ -12,7 +12,7 @@ Solana devnet. Test money only: devnet USDC has no value. Times are West Africa 
 | Demo video | [Watch (2:46)](https://drexthealpha.github.io/tok/demo.mp4), recorded on the live devnet build (its real-phone part on an earlier build, 28 Nov; see Demo quality) |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
-| Optional Android app | [Release v1.0.15](https://github.com/drexthealpha/tok/releases/tag/v1.0.15): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
+| Optional Android app | [Release v1.0.16](https://github.com/drexthealpha/tok/releases/tag/v1.0.16): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
 
 ## Try it on one phone (30 seconds)
 
@@ -101,7 +101,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 | Claim program, devnet, upgrade key removed | [`2pZCUF…qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet); removal [`oeRHvxtC…`](https://explorer.solana.com/tx/oeRHvxtCogxRzVctWjgeTze5oRBLDyEo3LvXpFWuo7rBYFwa3DCThFB8KMTZvEw5LRvLAwTTgvRfswvxYfrLbhZ?cluster=devnet) |
 | Live page | https://drexthealpha.github.io/tok/ ([Pages workflow](.github/workflows/pages.yml)) |
 | Server and Kora fee relayer | https://tok-server.onrender.com/health ([Dockerfile](Dockerfile), [Kora config](deploy/kora.toml)); up or down badge above, uptime check every 10 minutes from Supabase's scheduler ([SQL](supabase/hosted/uptime.sql)) |
-| Android app | [Release v1.0.15](https://github.com/drexthealpha/tok/releases/tag/v1.0.15), signed with Sigstore |
+| Android app | [Release v1.0.16](https://github.com/drexthealpha/tok/releases/tag/v1.0.16), signed with Sigstore |
 | Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
 
 ## Repo quality
