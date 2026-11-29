@@ -191,3 +191,5 @@ Caveat: I sampled 30 well-known repos, not the whole index, so 9.5 is the best f
 - SOL/USD: CoinGecko gave $70.27 at about 00:26 UTC (the figure above, $70.41, was read at 00:02 UTC). The README uses $70.27: 3,377,880 lamports = $0.2374 = 0.119% of $200.
 - Tok's OpenSSF Scorecard after the packaging and provenance changes: 7.4 (29 Nov 01:05 UTC), with Packaging 10 (it was -1 above).
 - Re-read live on 29 Nov: Debian forky amd64 19,067 good / 292 bad (98.49%); sigstore/timestamp-authority Scorecard 9.5; Jupiter program-id-to-label 112 entries; Wise balance to balance £0.66 on £200 (0.33%).
+- The README names Pix as the best measured availability (the BCB SPI availability index, 99.98%) and gives Visa's 99.9999% as Visa's own stated figure, not an outside measurement.
+- Repo quality: 18 repositories are named above; 9.5 is the best of those. Tok stayed at 7.4 from 01:05 to 02:55 UTC on 29 Nov.
