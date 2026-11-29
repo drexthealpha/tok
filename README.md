@@ -66,7 +66,7 @@ The first screen is an amount and one main button, **Pay**, which lights up once
 
 Frames from the demo video, devnet, 28 Nov 2026.
 
-- Sender: type the amount, **Pay**, confirm with the passkey, then choose the chat and **Send** in the phone's share sheet: 4 actions plus the amount. The demo video counts the 2 inside Tok (**Pay** and the passkey); it runs in browser windows, which have no share sheet, so the link is copied instead.
+- Sender: type the amount, **Pay**, confirm with the passkey, then choose the chat and **Send** in the phone's share sheet: 4 actions plus the amount (5 when the browser needs a tap on **Share link** to open the share sheet). The demo video counts the 2 inside Tok (**Pay** and the passkey); it runs in browser windows, which have no share sheet, so the link is copied instead.
 - Receiver: tap the link, **Receive with face or fingerprint**, confirm: 3 actions, 4 if the chat app's own browser needs **Open in your browser**. No app, bank card, recovery phrase or SOL.
 
 ## Real-world impact
@@ -183,7 +183,7 @@ For each judging signal: the best measured result we could read anywhere, and To
 | Signal | Best in the world we found | Its number | Tok, measured on devnet |
 |---|---|---|---|
 | Real-world impact: cost to send money | World Bank global average cost of sending $200 (Q3 2025), https://remittanceprices.worldbank.org/ | 6.36% of the amount | 0% to sender and receiver. The makers pay 3,377,880 lamports per pay link (fees plus rent, read from devnet transactions) |
-| Product clarity: actions to pay | WeChat red packet, when both people have WeChat | 3 taps plus the amount | Sender: Pay, passkey, choose the chat, Send: 4 actions plus the amount (the video counts the 2 inside Tok; choosing the chat and Send happen in the phone's share sheet). Receiver: 3 (tap link, Receive, passkey), 4 with "Open in your browser", and no app, bank card or SOL. When both people already use WeChat, WeChat needs fewer taps |
+| Product clarity: actions to pay | WeChat red packet, when both people have WeChat | 3 taps plus the amount | Sender: Pay, passkey, choose the chat, Send: 4 actions plus the amount (5 when the browser needs a tap on **Share link** to open the share sheet) (the video counts the 2 inside Tok; choosing the chat and Send happen in the phone's share sheet). Receiver: 3 (tap link, Receive, passkey), 4 with "Open in your browser", and no app, bank card or SOL. When both people already use WeChat, WeChat needs fewer taps |
 | Demo quality: time until the money is usable | UK Faster Payments: "within seconds" (HSBC); FedNow design target: under 20 s | seconds | Pay tap to confirmed deposit: median 2.6 s, slowest 2.7 s. Link opened to confirmed claim: median 4.2 s, slowest 4.5 s (10 runs of 0.01 USDC on the live page, 28 Nov 2026 evening; each claim also makes the new wallet). An earlier batch the same morning: medians 4.4 s and 5.3 s, slowest 11.5 s and 14.1 s |
 | Deployment: Core Web Vitals | Web Almanac 2025: share of mobile sites passing all three | 48% | p75 of 5 runs: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1: all pass). An earlier batch of 7 while this PC was also compiling had p75 LCP 4.46 s, INP 184 ms, CLS 0 |
 | Repo quality: OpenSSF Scorecard | kubernetes/kubernetes, 16 Nov 2026 | 7.6 / 10 | 7.2 / 10 on 28 Nov 2026 (4.6 the night before), after branch protection and signed releases were added. Below kubernetes: code review by a second person, the Best Practices badge and a project age over 90 days are still missing |

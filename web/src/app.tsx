@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { BASE } from './config';
-import { wakeServer } from './chain';
+import { keepChainWarm, wakeServer } from './chain';
 import { PayScreen } from './screens/pay';
 import { ClaimScreen } from './screens/claim';
 import { WalletScreen } from './screens/wallet';
@@ -35,12 +35,14 @@ export function App() {
   const [count, setCount] = useState(counter.value);
   useEffect(() => {
     wakeServer();
+    const cool = keepChainWarm();
     const on = () => setRoute(routeOf(location.pathname));
     addEventListener('popstate', on);
     const off = counter.subscribe(setCount);
     return () => {
       removeEventListener('popstate', on);
       off();
+      cool();
     };
   }, []);
   const tab = (r: Route, label: string) => (

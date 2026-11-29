@@ -37,6 +37,32 @@ export function feePayer(): Promise<Address> {
 }
 
 /** Wake the free server as soon as the page opens. */
+type Blockhash = Awaited<ReturnType<ReturnType<typeof rpc.getLatestBlockhash>['send']>>['value'];
+let blockhashCache: { value: Promise<Blockhash>; at: number } | null = null;
+
+/**
+ * A recent blockhash, at most 10 s old (one stays valid for about a minute),
+ * so a payment does not wait for this round trip.
+ */
+export function recentBlockhash(): Promise<Blockhash> {
+  if (!blockhashCache || Date.now() - blockhashCache.at > 10_000) {
+    const value = rpc.getLatestBlockhash({ commitment: 'confirmed' }).send().then((r) => r.value);
+    value.catch(() => (blockhashCache = null));
+    blockhashCache = { value, at: Date.now() };
+  }
+  return blockhashCache.value;
+}
+
+/** Keep a blockhash ready while the page is open and visible. */
+export function keepChainWarm(): () => void {
+  const tick = () => {
+    if (document.visibilityState === 'visible') recentBlockhash().catch(() => undefined);
+  };
+  tick();
+  const t = setInterval(tick, 8_000);
+  return () => clearInterval(t);
+}
+
 export function wakeServer() {
   fetch(`${SERVER}/health`).catch(() => undefined);
   feePayer().catch(() => undefined);
@@ -95,7 +121,7 @@ export async function relay(
   walletSign?: (wire: Uint8Array) => Promise<Uint8Array>,
 ): Promise<string> {
   const payer = await feePayer();
-  const { value: bh } = await rpc.getLatestBlockhash({ commitment: 'confirmed' }).send();
+  const bh = await recentBlockhash();
   const msg = pipe(
     createTransactionMessage({ version: 0 }),
     (m) => setTransactionMessageFeePayer(payer, m),
@@ -134,7 +160,7 @@ export async function confirm(signature: string, timeoutMs = 60_000): Promise<vo
       }
       return;
     }
-    await new Promise((res) => setTimeout(res, 400));
+    await new Promise((res) => setTimeout(res, 150));
   }
   throw new Error('Not confirmed after 60 s');
 }
