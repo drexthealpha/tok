@@ -85,7 +85,7 @@ export async function accountData(a: Address): Promise<Uint8Array | null> {
     .catch(async () => {
       // The node has not reached our last write yet: wait for it, never read older state.
       for (let i = 0; i < 10; i++) {
-        await new Promise((r) => setTimeout(r, 500));
+        await new Promise((r) => setTimeout(r, 150));
         const x = await rpc
           .getAccountInfo(a, { encoding: 'base64', commitment: 'confirmed', minContextSlot: lastSlot })
           .send()

@@ -143,7 +143,8 @@ export async function balance(w: Wallet): Promise<bigint> {
 }
 
 async function signWithPasskey(p: Passkey, w: Wallet, ixs: Instruction[]): Promise<Instruction[]> {
-  const data = await accountData(w.swig);
+  // The wallet's state and the current slot, read at the same time.
+  const [data, currentSlot] = await Promise.all([accountData(w.swig), slot()]);
   if (!data) throw new Error('Wallet not found');
   const swig = swigFromAccount(w.swig, data);
   // Never reuse a counter: take the higher of the chain's and the last one used here.
@@ -151,7 +152,7 @@ async function signWithPasskey(p: Passkey, w: Wallet, ixs: Instruction[]): Promi
   const odometer = Math.max(nextOdometer(swig, publicKeyBytes(p)), Number(localStorage.getItem(key) ?? 0) + 1);
   const out = await passkeySign(swig, publicKeyBytes(p), ixs, {
     payer: await feePayer(),
-    currentSlot: await slot(),
+    currentSlot,
     signingFn: signer(p),
     odometer,
   });
