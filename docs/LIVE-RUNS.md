@@ -43,7 +43,7 @@ Pay tap to confirmed deposit: median 2578 ms, slowest 2749 ms. Link opened to co
 
 ## 30 timed runs, 29 Nov 2026 (0.01 USDC each, build 6c2d96f)
 
-Pay tap to confirmed deposit: median 2103 ms (the middle two runs: 2102 and 2104 ms), slowest 4800 ms; 22 of 30 within 3 s. Link opened to confirmed claim: median 3730 ms, slowest 8883 ms. Each receiver handed the USDC back to the makers' test wallet.
+Pay tap to confirmed deposit: median 2103 ms (the middle two runs: 2102 and 2104 ms), slowest 4800 ms; 22 of 30 within 3 s. Link opened to confirmed claim: median 3729.5 ms (the middle two runs), slowest 8883 ms. Each receiver handed the USDC back to the makers' test wallet.
 
 - run 1: pay 3556 ms 5ebZfokjHYMdYxB6nNyWo1KgspauHR6hpHdJx9T1V4BL2kYqG5PaLDGdm1LmRqHmsRtR8Jq3irvAirth1XQ9yhAz, claim 4906 ms 2VfpSrZJhNYVihbCEd4yfF1GwtmU8n6rpqTSYvk91JrYCZen1WBr3ZZLB4q7FAUWikvDFzUSHFQfRvyTJ7rcCwue
 - run 2: pay 4640 ms izjCHSjFGLyeEzZGGqwsxzfQjc9TXibTQtkGTRTqSdCXkzhqhzkSYRbaKVrWrhtJy5JsQRJgWCj1srocZ7WyCxy, claim 3976 ms 3xPXG25sPTvnbaJFZT4bpUaByx7qPEAgLnZTHf9JmH51TxMmsqUQ8v7n328jXZFc5oNBFCb2Po2J61HczwnbpTph

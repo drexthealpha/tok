@@ -42,6 +42,8 @@ export interface CutPlan {
   raw?: [number[], number[]];
   skips?: number[];
   masks?: Mask[];
+  /** A line shown under every section, e.g. what the two windows are. */
+  footer?: string;
 }
 
 export function cut(dir: string, plan: CutPlan, slots: number[], out: string): string[] {
@@ -77,7 +79,11 @@ export function cut(dir: string, plan: CutPlan, slots: number[], out: string): s
       parts.push(`[r${k}_${i}]trim=start=${s.toFixed(2)}:end=${e.toFixed(2)},setpts=(PTS-STARTPTS)*${(play / (e - s)).toFixed(5)},scale=-2:1080:flags=lanczos,setsar=1[${k ? 'b' : 'a'}${i}]`);
     }
     parts.push(
-      `[a${i}][b${i}]hstack=inputs=2,pad=1920:1080:(ow-iw)/2:0:color=0x0b0d10,drawtext=${font}:text='${label}':x=w-tw-32:y=32:fontsize=36:fontcolor=0x9aa4b2[s${i}]`,
+      `[a${i}][b${i}]hstack=inputs=2,pad=1920:1080:(ow-iw)/2:0:color=0x0b0d10,drawtext=${font}:text='${label}':x=w-tw-32:y=32:fontsize=36:fontcolor=0x9aa4b2` +
+        (plan.footer
+          ? `,drawtext=${font}:text='${plan.footer.replace(/:/g, '\\:').replace(/,/g, '\\,')}':x=(w-tw)/2:y=h-46:fontsize=26:fontcolor=0x9aa4b2:box=1:boxcolor=0x0b0d10@0.85:boxborderw=8`
+          : '') +
+        `[s${i}]`,
     );
   }
   const concat = slots.map((_, i) => `[s${i}]`).join('') + `concat=n=${slots.length}:v=1:a=0[v]`;
