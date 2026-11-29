@@ -9,10 +9,10 @@ Solana devnet. Test money only: devnet USDC has no value. Times are West Africa 
 | | |
 |---|---|
 | Live page | https://drexthealpha.github.io/tok/ |
-| Demo video | [Watch (2:52)](https://drexthealpha.github.io/tok/demo.mp4), recorded on the live devnet build (the real-phone part on the build just before the current one; see Demo quality) |
+| Demo video | [Watch (2:46)](https://drexthealpha.github.io/tok/demo.mp4), recorded on the live devnet build (its real-phone part on an earlier build, 28 Nov; see Demo quality) |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
-| Optional Android app | [Release v1.0.10](https://github.com/drexthealpha/tok/releases/tag/v1.0.10): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
+| Optional Android app | [Release v1.0.11](https://github.com/drexthealpha/tok/releases/tag/v1.0.11): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
 
 ## Try it on one phone (30 seconds)
 
@@ -54,7 +54,7 @@ No install, no seed phrase, no SOL. The makers pay every network fee and rent de
 |---|---|
 | Open source | Public repo, [MIT licence](LICENSE) |
 | Solana program address, devnet | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet), source in [programs/tok-claim/src/lib.rs](programs/tok-claim/src/lib.rs) |
-| Demo video under 3 minutes, the product in action | [2:52](https://drexthealpha.github.io/tok/demo.mp4), the live devnet build, no slides ([how it was made](tests/e2e/video.ts)) |
+| Demo video under 3 minutes, the product in action | [2:46](https://drexthealpha.github.io/tok/demo.mp4), the live devnet build, no slides ([how it was made](tests/e2e/video.ts)) |
 | Built before vs. during | [section below](#built-before-vs-during) |
 | Project is ours, and we can demo and explain it | [How it works](#how-it-works), every part with its test in [Parts and their tests](#parts-and-their-tests) |
 
@@ -62,7 +62,7 @@ No install, no seed phrase, no SOL. The makers pay every network fee and rent de
 
 The first screen is an amount and one main button, **Pay**, which lights up once an amount is typed; above it is a pass phrase switch and, under it before a wallet exists, **I already have a Tok passkey** ([screen](docs/images/pay.png) after paying, [code](web/src/screens/pay.tsx)). The receiver sees the amount and **Receive with face or fingerprint** ([screen](docs/images/receive.png), [code](web/src/screens/claim.tsx)), then **Received** with the devnet signature ([screen](docs/images/received.png)).
 
-<img src="docs/images/pay.png" width="160" alt="Paid into a link"> <img src="docs/images/receive.png" width="160" alt="Receive with face or fingerprint"> <img src="docs/images/received.png" width="160" alt="Received, with the signature"> <img src="docs/images/chat.png" width="160" alt="Chat: voice message with its text, a Solana Action as buttons"> <img src="docs/images/shop.png" width="160" alt="A Solana Pay request, refunded">
+<img src="docs/images/pay.png" width="160" alt="Paid into a link"> <img src="docs/images/receive.png" width="160" alt="Receive with face or fingerprint"> <img src="docs/images/received.png" width="160" alt="Received, with the signature"> <img src="docs/images/chat.png" width="160" alt="Chat: a voice message with its length and text, a Solana Action tapped and paid"> <img src="docs/images/shop.png" width="160" alt="A Solana Pay request, refunded">
 
 Frames from the demo video, devnet, 28 Nov 2026.
 
@@ -77,7 +77,7 @@ Frames from the demo video, devnet, 28 Nov 2026.
 
 ## Demo quality
 
-[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:52, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey; the browser-window parts show an action counter. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (2.1 s); after that nothing is cut out within each recording (the real-phone part is a second recording, placed after the receive section), and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 45 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
+[Demo video](https://drexthealpha.github.io/tok/demo.mp4) (2:46, under 3 minutes): two phone-size browser windows side by side on the live devnet build, each with a virtual passkey, and after the receive section a real Android phone receiving a Tok link from WhatsApp with its own passkey; the browser-window parts show an action counter. Before the first frame, phone A's wallet was made and funded with 0.08 devnet USDC, and both pages loaded (2.4 s); after that nothing is cut out within each recording (the real-phone part is a second recording, placed after the receive section), and a section longer than its slot plays faster and says so in the top right corner. An earlier recording spent 428 s before the chat; its log did not show which step was slow. The script now logs every step's time: in this recording the same sections took 38 s. Later takes found these faults in the app, now fixed: a Pay or Move tap before the wallet had loaded, new chat messages hidden under the composer, and an Action button the demo wallet could not cover.
 
 | Section | Shows | Speed |
 |---|---|---|
@@ -85,8 +85,8 @@ Frames from the demo video, devnet, 28 Nov 2026.
 | 2 | Phone A pays 0.05 USDC into a link | real time |
 | 3 | Phone B opens the link, receives into a new wallet | real time |
 | 3b | A real Android phone: the link arrives in WhatsApp, opens in Chrome, Receive, the phone creates a passkey, Received ([devnet](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet)). Android hides the screen while it checks the fingerprint or screen lock; that 32 s plays at 8.1x. The chat and the account name are covered. This part was recorded before a fix, so the page shows the Pay screen for about 2 s while it loads; a claim link now shows a spinner instead | real time, one part 8.1x |
-| 4 | Chat: message with a preview (Firecrawl), request, split, voice with its text (ElevenLabs), a Solana Action as buttons, tapped and paid by phone B | 1.8x |
-| 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | 1.7x |
+| 4 | Chat: message with a preview (Firecrawl), request, split, voice with its text (ElevenLabs), a Solana Action as buttons, tapped and paid by phone B | 1.2x |
+| 5 | Cancel, send back, move to another wallet, a Solana Pay request found by its reference and refunded | real time |
 | 6 | Open source, program address | real time |
 
 The two videos were recorded at different times: the Pollar video (28 Nov) before the **Video** and **Program** links were added to the top bar (it receives by email, so the claim page's passkey step does not appear in it), the real-phone part (28 Nov, late) after the **Video** link and that step but before the **Program** link, and the demo's browser-window parts (29 Nov) on the build that is live now. The Wallet screen in the video shows the times measured in that window, while this PC was also recording video; the timings under [Against the best](#against-the-best-measured) come from 30 runs made without recording video.
@@ -100,7 +100,7 @@ The video was made by [tests/e2e/video.ts](tests/e2e/video.ts), which drives the
 | Claim program, devnet, upgrade key removed | [`2pZCUF…qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet); removal [`oeRHvxtC…`](https://explorer.solana.com/tx/oeRHvxtCogxRzVctWjgeTze5oRBLDyEo3LvXpFWuo7rBYFwa3DCThFB8KMTZvEw5LRvLAwTTgvRfswvxYfrLbhZ?cluster=devnet) |
 | Live page | https://drexthealpha.github.io/tok/ ([Pages workflow](.github/workflows/pages.yml)) |
 | Server and Kora fee relayer | https://tok-server.onrender.com/health ([Dockerfile](Dockerfile), [Kora config](deploy/kora.toml)); up or down badge above, uptime check every 10 minutes from Supabase's scheduler ([SQL](supabase/hosted/uptime.sql)) |
-| Android app | [Release v1.0.10](https://github.com/drexthealpha/tok/releases/tag/v1.0.10), signed with Sigstore |
+| Android app | [Release v1.0.11](https://github.com/drexthealpha/tok/releases/tag/v1.0.11), signed with Sigstore |
 | Core Web Vitals of the live page | p75 of 5 runs in Chromium at phone size, CPU 4x slower, slow 4G: LCP 1.37 s, INP 72 ms, CLS 0 (targets 2.5 s, 200 ms, 0.1) ([script](tests/e2e/cwv.ts)) |
 
 ## Repo quality
@@ -158,7 +158,7 @@ Every part below has tests. CI runs them on every push except the checks that ne
 | 9 | Payment in the chat | the bubble's payment reaches the contact and shows its signature | live chat run `tests/e2e/chat.ts` |
 | 10 | Request in the chat | paying from the bubble sends exactly that amount; shown as Paid; the database refuses a second payment | CI and live chat run |
 | 11 | Split in the chat | one request per member; the parts add up exactly to the total | CI and live chat run |
-| 12 | Voice messages (ElevenLabs speech to text) | stored and played for the other member; the text appears under it; an ElevenLabs error keeps the message without text | CI; live: the full spoken clip came back as "Thanks for lunch. I am sending you $5 now"; in the demo video the window records only 4 s of it, which came back as "Lunch. I am sending you $5 now. Thank" |
+| 12 | Voice messages (ElevenLabs speech to text) | stored and played for the other member; the text appears under it; an ElevenLabs error keeps the message without text | CI; live: the full spoken clip came back as "Thanks for lunch. I am sending you $5 now"; in the demo video the window records only 4 s of it, which came back as "For lunch. I am sending you $5 now. Thank" |
 | 13 | Link previews (Firecrawl) | an ordinary page gets a preview; a pay link is never sent; nothing after `#` is ever sent | CI; live |
 | 14 | Solana Actions as buttons in the chat | buttons only when every program the Action's transaction calls is on the allow list, plain link otherwise; signed by the user's wallet after a tap | CI; live chat run |
 | 15 | Tok as a Solana Action | the endpoint returns a valid deposit, and a deposit made through it is claimable | `tests/pay.test.ts`, CI |

@@ -1,7 +1,7 @@
 Tok: pay anyone with a link in the chat they already use. Solana devnet, test money only.
 
 - Live page: https://drexthealpha.github.io/tok/
-- Demo video, recorded on the live devnet build (its real-phone part on the build just before; see the README): https://drexthealpha.github.io/tok/demo.mp4 (also below as `tok-demo.mp4`)
+- Demo video, recorded on the live devnet build (its real-phone part on an earlier build, 28 Nov; see the README): https://drexthealpha.github.io/tok/demo.mp4 (also below as `tok-demo.mp4`)
 - Pollar track video: https://drexthealpha.github.io/tok/pollar.mp4 (also below as `tok-pollar.mp4`)
 - Source and README: https://github.com/drexthealpha/tok
 - Claim program on devnet: `2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH` (upgrade key removed; executable hash `42734636c2bf9e49971b2edb6e7069ee3374c2eb38b4bacff6113eddb7a39465`, the same as `solana-verify build`)
