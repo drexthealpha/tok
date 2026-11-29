@@ -102,7 +102,7 @@ try {
   step('intro loaded');
   await cap(a, 'Pay anyone with a link in the chat app they already use');
   await cap(b, 'They confirm with face or fingerprint. No app. Solana devnet.');
-  await pause(a, 12000);
+  await pause(a, 6000);
 
   // 0:15 to 1:00: A pays.
   mark();
