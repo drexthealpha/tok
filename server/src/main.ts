@@ -16,6 +16,19 @@ const app = createApp({
   kora,
   origins,
   chat: admin,
+  uptime: admin
+    ? async () => {
+        const { data, error } = await admin.client.from('uptime_log').select('at, status_code').order('at', { ascending: true });
+        if (error) throw new Error(error.message);
+        const rows = data ?? [];
+        return {
+          checks: rows.length,
+          ok: rows.filter((r) => r.status_code === 200).length,
+          first: rows[0]?.at ?? null,
+          last: rows.at(-1)?.at ?? null,
+        };
+      }
+    : undefined,
   actions: {
     rpcUrl: env.RPC_URL ?? 'https://api.devnet.solana.com',
     site,

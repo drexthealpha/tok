@@ -21,6 +21,15 @@ export interface Deps {
   chat?: ChatAdmin;
   actions?: Omit<ActionDeps, 'kora'>;
   media?: MediaDeps;
+  /** The outside uptime record (every scheduled check of /health). */
+  uptime?: () => Promise<Uptime>;
+}
+
+export interface Uptime {
+  checks: number;
+  ok: number;
+  first: string | null;
+  last: string | null;
 }
 
 /** Per-IP fixed-window rate limit, kept in memory. */
@@ -54,6 +63,13 @@ export function createApp(deps: Deps) {
   });
 
   app.get('/health', (c) => c.json({ ok: true }));
+
+  /** Public: how many of the scheduler's checks of /health answered 200, and over what time. */
+  app.get('/uptime', async (c) => {
+    if (!deps.uptime) return c.json({ error: 'Uptime record is not set up' }, 503);
+    const u = await deps.uptime();
+    return c.json({ ...u, okShare: u.checks ? u.ok / u.checks : null, every: '10 minutes', source: 'Supabase pg_cron calling /health; table public.uptime_log' });
+  });
 
   /** shields.io endpoint badge: "up" when the server and Kora both answer. */
   app.get('/badge', async (c) => {

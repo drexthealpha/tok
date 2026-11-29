@@ -79,7 +79,7 @@ export function WalletScreen() {
         <input type="text" placeholder="Solana address (Solflare or any wallet)" value={to} onInput={(e) => setTo((e.target as HTMLInputElement).value)} />
         <input type="text" inputMode="decimal" placeholder={`All (${me.usdc === null ? '' : formatAmount(me.usdc)})`} value={amt} onInput={(e) => setAmt((e.target as HTMLInputElement).value)} />
         <button class="primary" disabled={!to} onClick={move}>Move</button>
-        <div class="small">Cash-out: in Solflare, with MoneyGram (170 countries and territories). Needs the Solflare app and MoneyGram's identity check.</div>
+        <div class="small">Devnet USDC has no value and cannot be cashed out. On mainnet, cash-out works in Solflare with MoneyGram (170 countries and territories), with MoneyGram's identity check.</div>
       </div>
       {msg && <div class="small">{msg}</div>}
 

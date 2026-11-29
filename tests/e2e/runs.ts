@@ -16,7 +16,12 @@ const browser = await chromium.launch();
 const pay: number[] = [];
 const claim: number[] = [];
 const pairs: string[] = [];
-const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1]!;
+// The true median: with an even count, the mean of the two middle values.
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+};
 try {
   const a = await phone(browser, 'A');
   await a.goto(SITE + 'w');
