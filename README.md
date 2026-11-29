@@ -16,7 +16,7 @@ Solana devnet. Test money only: devnet USDC has no value. Times are West Africa 
 
 ## Try it on one phone (30 seconds)
 
-Each link below holds 0.01 devnet USDC, paid from Tok wallets on the live page (links 1 to 19 from one wallet, link 20 from another) (links 1 to 19 on 28 Nov 2026, link 20 on 29 Nov, replacing one received by the real phone in the demo video). No passkey on your device? Open a link and use **Receive with email instead** (a Pollar wallet, with a code sent to your email). Otherwise open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec (link 20: 6 Dec), a link nobody received can only be returned to its sender.
+Each link below holds 0.01 devnet USDC, paid from Tok wallets on the live page: links 1 to 18 from one wallet on 28 Nov 2026, links 19 and 20 from other wallets on 29 Nov (they replace one received by the real phone in the demo video and one received in a final live check). No passkey on your device? Open a link and use **Receive with email instead** (a Pollar wallet, with a code sent to your email). Otherwise open one on a phone, tap **Receive with face or fingerprint**, and confirm with your face or fingerprint: the USDC lands in a new wallet of your own. A link can be received once; a received link says so, so try the next one. From 5 Dec (links 19 and 20: 6 Dec), a link nobody received can only be returned to its sender.
 
 1. https://drexthealpha.github.io/tok/c#kHEb7MpMHtHxhrJiJrV1v6pFL1rhT6PbTkNgmYjUUwsyd
 2. https://drexthealpha.github.io/tok/c#kCvTLh1tVWtHddtauCHcdbEoLfeARNPvzsuCsoG3CXgqD
@@ -36,7 +36,7 @@ Each link below holds 0.01 devnet USDC, paid from Tok wallets on the live page (
 16. https://drexthealpha.github.io/tok/c#k8WeCgSJBP6L2UdBdbCYzR4k5qKo1D1BgdP4PunufV4xV
 17. https://drexthealpha.github.io/tok/c#kHttSQXxSKYcjwGs2mt3wCWW5k1BPSRphrEyuiytAguzz
 18. https://drexthealpha.github.io/tok/c#k9YAa1Rrg5LXYws22T4QbkWSj4jPx4xZnhmMCJPedCwED
-19. https://drexthealpha.github.io/tok/c#k7zwAbrhyc1KmAV5aZgV6RkrgitdB37XiKMMJ4xXh31R9
+19. https://drexthealpha.github.io/tok/c#kCtN2pjJXBkMryiRjMycbAA1k6eT2tUxyFLS3dSiQyjb6
 20. https://drexthealpha.github.io/tok/c#k6M5Vdz9P3zwCvbsyLYkokm1QnQ2NxYuirqpDo9XzYB77
 
 ## Try it (two phones, about 2 minutes)
@@ -71,7 +71,8 @@ Frames from the demo video, devnet, 28 Nov 2026.
 
 ## Real-world impact
 
-- Sending money costs the sender and the receiver nothing on Tok: the makers pay every fee and rent deposit, 3,377,880 lamports per pay link to a new receiver, read from devnet transactions ([docs/LIVE-RUNS.md](docs/LIVE-RUNS.md), [scripts/link-cost.mjs](scripts/link-cost.mjs)).
+- A second person, on their own Android phone, received a Tok link sent in WhatsApp: the link opened in Chrome, the phone created a passkey with its own screen lock (fingerprint, face or PIN; Android hides that step from screen recordings), and the USDC arrived in a new wallet. On devnet: [`irgXXWwC…`](https://explorer.solana.com/tx/irgXXWwCJiKXxvj8SFWtZCMVT3M9e3HXpvMkxma8uhf87oLgJCbVQCBr7Hx4jRvqWVnTLQ3FaCqCAgPDjbzQUUq?cluster=devnet), 28 Nov 22:08 UTC; on video in the demo's real-phone part.
+- Sending money costs the sender and the receiver nothing on Tok: the makers pay every fee and rent deposit, 3,377,880 lamports per pay link to a new receiver, the same in every link measured. Source pair: deposit [`4AqG5H7R…`](https://explorer.solana.com/tx/4AqG5H7RogKkLSFdsP93Bv2WVYcTSfKtUhooNinpRUEz1zJ3bweJMMLA7oNEGi6icivXkV8AnXkyg6WZY6BfzXaK?cluster=devnet) (2,966,560 lamports) and claim [`JqcCAjpM…`](https://explorer.solana.com/tx/JqcCAjpM281Wtt31LqtXnsdYqx39GDzDgWmBmKYPPX2AgX6YPT9kQPUB2NUtnH6UkfnZVr3is7zy9Xg38dePhLM?cluster=devnet) (411,320 lamports), measured with [scripts/link-cost.mjs](scripts/link-cost.mjs); that is $0.237 at $70.27 per SOL (CoinGecko, 29 Nov 00:26 UTC), 0.119% of $200 ([docs/LIVE-RUNS.md](docs/LIVE-RUNS.md)).
 - The receiver needs only a phone browser that can make a passkey; when a chat app's own browser cannot, the page offers **Open in your browser** or receiving by email into a Pollar wallet ([screens](docs/images/phone-checks)).
 - The money lands in the receiver's own wallet (a Swig smart wallet controlled by their passkey), and can move on to any Solana address, for example Solflare, where on mainnet MoneyGram cash-out runs in 170 countries and territories ([code](web/src/screens/wallet.tsx)).
 
