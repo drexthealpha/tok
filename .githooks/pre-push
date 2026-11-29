@@ -25,7 +25,7 @@ if [ -n "$code" ]; then
   unit=$(echo "$code" | grep -E '^(packages|server|web)/' || true)
   if [ -n "$unit" ]; then
     # Chain tests need Linux (LiteSVM) and run in CI; here only unit tests.
-    node_modules/.bin/vitest related --run --passWithNoTests --pool=threads --no-isolate --exclude 'tests/**' $unit >"$log/tests" 2>&1 &
+    node_modules/.bin/vitest related --run --passWithNoTests --pool=threads --exclude 'tests/**' $unit >"$log/tests" 2>&1 &
     pids="$pids $!"
   fi
 fi
