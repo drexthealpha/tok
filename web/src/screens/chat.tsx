@@ -327,7 +327,27 @@ function Bubble({ m, me, paid, onPay }: { m: Message; me: string; paid: boolean;
       )}
       {m.kind === 'voice' && (
         <div>
-          {audio ? <audio controls src={audio} preload="none" /> : <div class="small">Voice message</div>}
+          {audio ? (
+            <audio
+              controls
+              src={audio}
+              preload="metadata"
+              onLoadedMetadata={(e) => {
+                // Recordings from MediaRecorder carry no duration: seek past
+                // the end once so the browser measures it, then rewind.
+                const a = e.currentTarget as HTMLAudioElement;
+                if (a.duration === Infinity) {
+                  a.currentTime = 1e101;
+                  a.ontimeupdate = () => {
+                    a.ontimeupdate = null;
+                    a.currentTime = 0;
+                  };
+                }
+              }}
+            />
+          ) : (
+            <div class="small">Voice message</div>
+          )}
           {m.transcript && <div class="small">{m.transcript}</div>}
         </div>
       )}
