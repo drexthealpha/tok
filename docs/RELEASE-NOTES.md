@@ -10,9 +10,10 @@ Tok: pay anyone with a link in the chat they already use. Solana devnet, test mo
 |---|---|
 | `tok_claim-devnet.so` | the exact program bytes deployed on devnet, read from the chain by this release's workflow |
 | `tok-android.apk` | optional Android app for Seeker phones (signs with the phone's wallet app). Builds and passes its tests in CI; not yet run on a real phone. Receiving a Tok link needs no app |
-| `tok-demo.mp4`, `tok-pollar.mp4` | the two demo videos, the same files the live page serves |
+| `tok-demo.mp4`, `tok-pollar.mp4` | the two demo videos, byte for byte the files the live page serves (the Pollar video was recorded on an earlier build, before the top bar gained its Video and Program links) |
 | `SHA256SUMS` | hashes of all the files above |
 | `*.sigstore.json` | a Sigstore signature for each file, keyless, made by this repo's release workflow |
+| `*.intoto.jsonl` | SLSA build provenance for every file in SHA256SUMS, from the SLSA GitHub generator |
 
 Check a file, for example the program:
 

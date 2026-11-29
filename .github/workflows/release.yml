@@ -13,6 +13,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
     timeout-minutes: 25
     permissions:
       contents: write
@@ -26,16 +28,21 @@ jobs:
       - name: Android app
         working-directory: android
         run: gradle --no-daemon assembleDebug
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: pnpm }
+      # Every package from the lockfile, pinned by hash.
+      - run: pnpm install --frozen-lockfile
       - name: Program bytes from devnet
+        id: hash
         run: |
-          npm install --no-save bs58@6.0.0
           node scripts/fetch-program.mjs 2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH out/tok_claim-devnet.so
           cp android/app/build/outputs/apk/debug/app-debug.apk out/tok-android.apk
           cp web/public/demo.mp4 out/tok-demo.mp4
           cp web/public/pollar.mp4 out/tok-pollar.mp4
           cd out && sha256sum * > SHA256SUMS
+          # Subjects for the SLSA provenance below.
+          echo "hashes=$(base64 -w0 SHA256SUMS)" >> "$GITHUB_OUTPUT"
       - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
       - name: Sign with Sigstore
         run: |
@@ -47,3 +54,16 @@ jobs:
         with:
           files: out/*
           body_path: docs/RELEASE-NOTES.md
+
+  # SLSA build provenance for every file in SHA256SUMS, attached to the
+  # release as an .intoto.jsonl (the generator must be referenced by tag).
+  provenance:
+    needs: [release]
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: ${{ needs.release.outputs.hashes }}
+      upload-assets: true

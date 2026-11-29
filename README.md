@@ -4,12 +4,12 @@ Tok reimagines how people interact, transact, or collaborate: pay anyone with a 
 
 [![live demo](https://img.shields.io/endpoint?url=https%3A%2F%2Ftok-server.onrender.com%2Fbadge)](https://tok-server.onrender.com/health) [![ci](https://github.com/drexthealpha/tok/actions/workflows/ci.yml/badge.svg)](https://github.com/drexthealpha/tok/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/drexthealpha/tok/badge)](https://scorecard.dev/viewer/?uri=github.com/drexthealpha/tok)
 
-Solana devnet. Test money only: devnet USDC has no value.
+Solana devnet. Test money only: devnet USDC has no value. Times are West Africa Time (WAT, UTC+1) unless marked UTC.
 
 | | |
 |---|---|
 | Live page | https://drexthealpha.github.io/tok/ |
-| Demo video | [Watch (2:52)](https://drexthealpha.github.io/tok/demo.mp4), recorded on this live devnet build |
+| Demo video | [Watch (2:52)](https://drexthealpha.github.io/tok/demo.mp4), recorded on the live devnet build (the real-phone part on the build just before the current one; see Demo quality) |
 | Claim program (devnet) | [`2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH`](https://explorer.solana.com/address/2pZCUFv63kde6rkaAaZ3GGhUu4u4jzM8kBcyshZ9qauH?cluster=devnet) |
 | Server and fee relayer (Kora) | https://tok-server.onrender.com/health (an uptime check runs every 10 minutes from Supabase's scheduler; the badge above says up or down) |
 | Optional Android app | [Release v1.0.7](https://github.com/drexthealpha/tok/releases/tag/v1.0.7): `tok-android.apk`, signed with Sigstore. For Seeker phones, signing with the phone's wallet app; builds and passes its tests in CI, not yet run on a real phone. Receiving needs no app |
@@ -158,7 +158,7 @@ Every part below has tests. CI runs them on every push except the checks that ne
 | 9 | Payment in the chat | the bubble's payment reaches the contact and shows its signature | live chat run `tests/e2e/chat.ts` |
 | 10 | Request in the chat | paying from the bubble sends exactly that amount; shown as Paid; the database refuses a second payment | CI and live chat run |
 | 11 | Split in the chat | one request per member; the parts add up exactly to the total | CI and live chat run |
-| 12 | Voice messages (ElevenLabs speech to text) | stored and played for the other member; the text appears under it; an ElevenLabs error keeps the message without text | CI; live: a spoken clip came back as "Thanks for lunch. I am sending you $5 now" |
+| 12 | Voice messages (ElevenLabs speech to text) | stored and played for the other member; the text appears under it; an ElevenLabs error keeps the message without text | CI; live: the full spoken clip came back as "Thanks for lunch. I am sending you $5 now"; in the demo video the window records only 4 s of it, which came back as "Lunch. I am sending you $5 now. Thank" |
 | 13 | Link previews (Firecrawl) | an ordinary page gets a preview; a pay link is never sent; nothing after `#` is ever sent | CI; live |
 | 14 | Solana Actions as buttons in the chat | buttons only when every program the Action's transaction calls is on the allow list, plain link otherwise; signed by the user's wallet after a tap | CI; live chat run |
 | 15 | Tok as a Solana Action | the endpoint returns a valid deposit, and a deposit made through it is claimable | `tests/pay.test.ts`, CI |
