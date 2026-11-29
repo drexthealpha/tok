@@ -184,3 +184,10 @@ Caveat: I sampled 30 well-known repos, not the whole index, so 9.5 is the best f
 ## Method notes
 - I read the World Bank RPW site through the built-in browser, because scripted fetches get HTTP 403. The Q3 2025 PDF (3.2 MB) was fetched to scratch for text extraction. I did not download the 48.4 MB dataset.
 - Pages that were unreachable or redirected are named in each section. No number in this file was estimated.
+
+
+## Rechecked for the README (29 Nov 2026)
+
+- SOL/USD: CoinGecko gave $70.27 at about 00:26 UTC (the figure above, $70.41, was read at 00:02 UTC). The README uses $70.27: 3,377,880 lamports = $0.2374 = 0.119% of $200.
+- Tok's OpenSSF Scorecard after the packaging and provenance changes: 7.4 (29 Nov 01:05 UTC), with Packaging 10 (it was -1 above).
+- Re-read live on 29 Nov: Debian forky amd64 19,067 good / 292 bad (98.49%); sigstore/timestamp-authority Scorecard 9.5; Jupiter program-id-to-label 112 entries; Wise balance to balance £0.66 on £200 (0.33%).

@@ -18,6 +18,7 @@ type View =
   | { s: 'none' }
   | { s: 'locked' }
   | { s: 'gone' }
+  | { s: 'unread' }
   | { s: 'ready'; opened: OpenedLink }
   | { s: 'confirming'; opened: OpenedLink }
   | { s: 'claiming'; opened: OpenedLink }
@@ -38,6 +39,9 @@ export function plainReason(e: unknown): string {
   return m;
 }
 
+/** Wait before retrying a failed link read (tests shorten it). */
+export const readRetry = { ms: 1000 };
+
 export function ClaimScreen() {
   const openedAt = useState(() => performance.now())[0];
   const [view, setView] = useState<View>({ s: 'reading' });
@@ -56,8 +60,20 @@ export function ClaimScreen() {
     else setView({ s: 'ready', opened: st.opened });
   }
 
+  /** Read the link; a failed read (devnet busy) is retried, never shown as "no payment". */
+  async function loadWithRetry() {
+    for (let i = 0; i < 3; i++) {
+      try {
+        return await load(location.hash);
+      } catch {
+        await new Promise((r) => setTimeout(r, readRetry.ms * (i + 1)));
+      }
+    }
+    setView({ s: 'unread' });
+  }
+
   useEffect(() => {
-    load(location.hash).catch(() => setView({ s: 'none' }));
+    loadWithRetry();
     passkeysAvailable().then(setCanPasskey);
   }, []);
 
@@ -128,6 +144,21 @@ export function ClaimScreen() {
             Paste the link
           </button>
           <div class="small">The link was copied in the chat app.</div>
+        </div>
+      )}
+
+      {view.s === 'unread' && (
+        <div class="state">
+          <div>Devnet did not answer just now, so this link could not be read.</div>
+          <button
+            class="primary"
+            onClick={() => {
+              setView({ s: 'reading' });
+              loadWithRetry();
+            }}
+          >
+            Try again
+          </button>
         </div>
       )}
 

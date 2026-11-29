@@ -5,6 +5,7 @@ import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import { generateKeyPairSigner } from '@solana/kit';
 import { makePayLink, newClaimSeed, type ClaimRecord } from '@tok/core';
+import { readRetry } from '../src/screens/claim';
 
 const calls: { url: string; body: string }[] = [];
 const record: { value: ClaimRecord | null } = { value: null };
@@ -32,6 +33,12 @@ vi.mock('../src/tok', async (orig) => {
   return {
     ...real,
     readLink: async (hash: string) => {
+      // Like devnet refusing reads (rate limit) a given number of times.
+      const g = globalThis as { __readFails?: number };
+      if ((g.__readFails ?? 0) > 0) {
+        g.__readFails!--;
+        throw new Error('HTTP error (429): Too Many Requests');
+      }
       const st = await real.readLink.call(null, hash).catch(() => ({ kind: 'none' as const }));
       if (st.kind !== 'ready') return st;
       return { kind: 'ready', opened: { ...st.opened, record: record.value } };
@@ -141,6 +148,28 @@ describe('claim page (part 4)', () => {
     relayResult.fail = null;
     await click(root, 'Try again');
     expect(root.textContent).toContain('Received');
+  });
+
+  it('never calls a funded link empty when devnet does not answer: it retries, then offers Try again', async () => {
+    readRetry.ms = 1;
+    (globalThis as { __readFails?: number }).__readFails = 5;
+    const root = await mount(secret);
+    for (let i = 0; i < 5; i++) await tick();
+    expect(root.textContent).not.toContain('No payment in this link');
+    expect(root.textContent).toContain('could not be read');
+    await click(root, 'Try again');
+    for (let i = 0; i < 5; i++) await tick();
+    expect(root.textContent).toContain('Receive');
+    expect(root.textContent).not.toContain('could not be read');
+  });
+
+  it('a short devnet hiccup is retried without the person seeing it', async () => {
+    readRetry.ms = 1;
+    (globalThis as { __readFails?: number }).__readFails = 2;
+    const root = await mount(secret);
+    for (let i = 0; i < 5; i++) await tick();
+    expect(root.textContent).not.toContain('could not be read');
+    expect(root.textContent).toContain('Receive');
   });
 
   it('says in one plain sentence when no passkey was made, and Try again works', async () => {
