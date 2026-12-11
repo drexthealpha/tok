@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@noble/curves": "^2.4.0",
+    "@noble/curves": "^2.5.0",
     "@noble/hashes": "^2.4.0",
     "@solana-program/system": "^0.16.0",
     "@solana-program/token": "^0.18.0",
